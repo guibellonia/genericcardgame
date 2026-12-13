@@ -1,0 +1,6 @@
+{
+  "_comentario": "Mapeie id da carta (ex.: c0042) ou o nome exato da carta para um arquivo em public/art. Imagens retrato 3:4 funcionam melhor.",
+  "Super Força": "art/super-forca-pixel.webp",
+  "Mente do Mundo Invertido": "art/mente-invertida.webp",
+  "Código Verde": "art/codigo-verde.webp"
+}

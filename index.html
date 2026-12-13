@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SUPERPACK — Cartas de Super Poderes</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <!-- Cursor customizado -->
+    <div id="cursor"><div class="c-ring"></div><div class="c-dot"></div><div class="c-label"></div></div>
+
+    <!-- Tela inicial / loading -->
+    <div id="start-screen">
+      <div class="start-bg"></div>
+      <div class="start-inner">
+        <h1 class="logo"><span>SUPER</span><span>PACK</span></h1>
+        <p class="tagline">abra · colecione · exponha · duele</p>
+        <div class="loading"><div class="loading-bar"><i></i></div><span class="loading-text">carregando…</span></div>
+        <button class="start-btn hidden">Entrar no quarto</button>
+      </div>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="pill coins"><span class="coin-ico"></span><b id="coin-count">0</b></div>
+      </div>
+      <div class="hud-right">
+        <div class="pill rank" id="rank-pill">Bronze · 1000</div>
+        <button class="icon-btn" id="btn-mute" title="Som">♪</button>
+      </div>
+      <button class="turn-btn" id="btn-turn" title="Virar (Q)"><span>↻</span><small>Q</small></button>
+      <div class="hint" id="hint"></div>
+    </div>
+
+    <!-- Tela do celular (posicionada sobre o celular 3D) -->
+    <div id="phone-screen" class="hidden"></div>
+
+    <!-- Overlays -->
+    <div id="overlay-layer"></div>
+    <div id="hype-layer"></div>
+    <div id="letterbox"><i class="top"></i><i class="bottom"></i></div>
+    <div id="fade"></div>
+    <div id="toasts"></div>
+    <div id="tutorial" class="hidden"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
