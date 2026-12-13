@@ -1,9 +1,12 @@
 import './style.css';
-import '@fontsource/bungee/400.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/inter/400-italic.css';
-import '@fontsource/permanent-marker/400.css';
+// só os subconjuntos latinos (português) das fontes
+import '@fontsource/bungee/latin-400.css';
+import '@fontsource/bungee/latin-ext-400.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-ext-400.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-400-italic.css';
+import '@fontsource/permanent-marker/latin-400.css';
 import * as THREE from 'three';
 import gsap from 'gsap';
 
@@ -90,6 +93,7 @@ const game = {
     sfx.whoosh(0.15, 0.8);
     const to = this.rig.facing === 'shelf' ? 'desk' : 'shelf';
     this.rig.goTo(to, 1.4, 'power2.inOut');
+    hint(to === 'shelf' ? 'Sua estante · Q para voltar' : '', to === 'shelf' ? 3 : 0);
     bus.emit('turned', to);
   },
   applyQuality() {

@@ -231,7 +231,7 @@ function diamondShape(ctx, x, y, r) {
 
 // --------- cache ---------
 const cache = new Map();
-const MAX = 90;
+const MAX = 48;
 export function cardCanvas(card, variant) {
   const key = card.id + ':' + variant;
   if (cache.has(key)) {

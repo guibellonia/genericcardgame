@@ -161,8 +161,8 @@ const frag = /* glsl */ `
       vec3 rb = hsv2rgb(vec3(fract(vr.y * 3.1 + ang * 1.5), 0.45, 1.0));
       float edge = smoothstep(0.04, 0.0, vr.x);
       float flash = pow(max(0.0, sin(vr.y * 50.0 + ang * 14.0 + time * 1.5)), 16.0);
-      col = mix(col, col * 0.75 + rb * 0.45, mix(0.28, 0.6, frame));
-      col += rb * flash * 0.7 + edge * 0.28 * vec3(0.8, 0.95, 1.0);
+      col = mix(col, col * 0.8 + rb * 0.4, mix(0.14, 0.5, frame));
+      col += (rb * flash * 0.6 + edge * 0.22 * vec3(0.8, 0.95, 1.0)) * mix(0.45, 1.0, frame);
     }
     float glint = pow(max(0.0, 1.0 - abs(uv.x + uv.y * 0.3 - 0.65 - tilt.x * 3.0) * 2.2), 6.0) * 0.1;
     col += glint;

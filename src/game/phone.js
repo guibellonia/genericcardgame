@@ -93,7 +93,6 @@ export class Phone {
       if (e.key === 'Escape' && this.isOpen && !document.body.classList.contains('modal-open')) this.close();
     });
     setInterval(() => this.refreshLock(), 30000);
-    bus.on('collection', () => {});
   }
 
   refreshLock() {
