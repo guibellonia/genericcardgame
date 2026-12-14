@@ -176,21 +176,39 @@ export class Phone {
     if (this.isOpen && !this.dom.classList.contains('hidden')) this.placeDom();
   }
 
+  // encaixa a tela DOM nos 4 cantos projetados da tela 3D (homografia via matrix3d),
+  // assim a UI acompanha a perspectiva e a inclinação do aparelho
   placeDom() {
     const cam = this.game.camera;
-    const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy]) => {
+    // ordem: topo-esq, topo-dir, baixo-dir, baixo-esq (igual aos cantos da DOM)
+    const q = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([sx, sy]) => {
       const v = new THREE.Vector3(sx * (PW - 0.006) / 2, sy * (PH - 0.008) / 2, PD / 2);
       this.group.localToWorld(v);
       v.project(cam);
       return [(v.x * 0.5 + 0.5) * innerWidth, (-v.y * 0.5 + 0.5) * innerHeight];
     });
-    const xs = corners.map((c) => c[0]), ys = corners.map((c) => c[1]);
-    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const s = Math.round(((y1 - y0) / UI_H) * 1000) / 1000;
-    const tx = Math.round((x0 + x1) / 2 - (UI_W * s) / 2), ty = Math.round(y0);
-    const key = `${tx},${ty},${s}`;
+    const key = q.map((c) => `${Math.round(c[0] * 2)},${Math.round(c[1] * 2)}`).join(';');
     if (key === this._domKey) return;
     this._domKey = key;
-    this.dom.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+    this.dom.style.transform = quadMatrix(q, UI_W, UI_H);
   }
+}
+
+// matrix3d que leva o retângulo (0,0)-(w,h) para o quadrilátero q (Heckbert, quadrado → quad)
+function quadMatrix(q, w, h) {
+  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q;
+  const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3;
+  const dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+  let g = 0, k = 0;
+  const den = dx1 * dy2 - dx2 * dy1;
+  if (Math.abs(dx3) > 1e-6 || Math.abs(dy3) > 1e-6) {
+    if (Math.abs(den) > 1e-9) {
+      g = (dx3 * dy2 - dx2 * dy3) / den;
+      k = (dx1 * dy3 - dx3 * dy1) / den;
+    }
+  }
+  const a = x1 - x0 + g * x1, b = x3 - x0 + k * x3, c = x0;
+  const d = y1 - y0 + g * y1, e = y3 - y0 + k * y3, f = y0;
+  const m = [a / w, d / w, 0, g / w, b / h, e / h, 0, k / h, 0, 0, 1, 0, c, f, 0, 1];
+  return `matrix3d(${m.map((n) => +n.toPrecision(10)).join(',')})`;
 }
