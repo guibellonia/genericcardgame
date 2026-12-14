@@ -45,7 +45,7 @@ function build() {
     for (const s of sigs) {
       used.add(s.name);
       cards.push({
-        num: num++, name: s.name, el: s.el, rarity: r, desc: s.desc, art: s.art || null, signature: true,
+        num: num++, name: s.name, power: s.name, el: s.el, rarity: r, desc: s.desc, art: s.art || null, signature: true,
         style: s.art ? 'ai' : pick(rnd, STYLES(r)), ...statsFor(r, rnd),
       });
     }
@@ -58,7 +58,7 @@ function build() {
       const name = applyModifier(base, g, mod);
       if (used.has(name)) continue;
       used.add(name);
-      cards.push({ num: num++, name, el, rarity: r, desc, art: null, signature: false, style: pick(rnd, STYLES(r)), ...statsFor(r, rnd) });
+      cards.push({ num: num++, name, power: base, el, rarity: r, desc, art: null, signature: false, style: pick(rnd, STYLES(r)), ...statsFor(r, rnd) });
     }
   }
   for (const c of cards) {

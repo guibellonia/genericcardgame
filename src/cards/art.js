@@ -6,6 +6,7 @@ import { rngFrom, range, pick, irange } from '../core/rng.js';
 
 // ---------- imagens (arte por IA) ----------
 const images = new Map();
+export const hasArtImage = (p) => images.has(p);
 export function loadArtImages(paths) {
   return Promise.all(
     paths.map(

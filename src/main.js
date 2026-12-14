@@ -20,7 +20,7 @@ import { Interaction } from './player/interaction.js';
 import { Particles, Ambient } from './fx/particles.js';
 import { Post } from './fx/post.js';
 import { sharedTime } from './cards/card3d.js';
-import { loadArtImages } from './cards/art.js';
+import { loadArtImages, hasArtImage } from './cards/art.js';
 import { SIGNATURES } from './data/powers.js';
 import { BY_ID, CATALOG } from './data/catalog.js';
 import { THEME_BY_ID } from './data/themes.js';
@@ -142,19 +142,22 @@ async function boot() {
     document.fonts.load('italic 20px Inter'), document.fonts.load('20px "Permanent Marker"'),
   ]).catch(() => {});
   progress(0.2, 'carregando artes…');
-  // artes extras (ex.: geradas no Google Flow): public/art/manifest.json  { "c0001": "art/x.webp", "Nome da Carta": "art/y.webp" }
+  // artes extras: public/art/manifest.json  { "c0001": "art/x.webp", "Nome da Carta": "art/y.webp", "poder:Voo": "art/p-voo.webp" }
+  // Só troca a arte quando a imagem carrega; se o arquivo ainda não existe, a carta fica com a arte de antes.
   const manifest = await fetch('art/manifest.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-  const extra = [];
-  for (const [k, path] of Object.entries(manifest)) {
-    if (k.startsWith('_')) continue;
-    const cards = BY_ID.get(k) ? [BY_ID.get(k)] : CATALOG.filter((c) => c.name === k);
-    for (const c of cards) {
-      c.art = path;
-      c.style = 'ai';
-      extra.push(path);
-    }
+  const entries = Object.entries(manifest).filter(([k]) => !k.startsWith('_'));
+  await loadArtImages([...SIGNATURES.filter((s) => s.art).map((s) => s.art), ...entries.map(([, p]) => p)]);
+  const byPower = entries.filter(([k]) => k.startsWith('poder:')).map(([k, p]) => [k.slice(6), p]);
+  const direct = entries.filter(([k]) => !k.startsWith('poder:'));
+  for (const [power, path] of byPower) {
+    if (!hasArtImage(path)) continue;
+    for (const c of CATALOG) if (c.power === power) { c.art = path; c.style = 'ai'; }
   }
-  await loadArtImages([...SIGNATURES.filter((s) => s.art).map((s) => s.art), ...extra]);
+  for (const [k, path] of direct) {
+    if (!hasArtImage(path)) continue;
+    const cards = BY_ID.get(k) ? [BY_ID.get(k)] : CATALOG.filter((c) => c.name === k);
+    for (const c of cards) { c.art = path; c.style = 'ai'; }
+  }
   progress(0.35, 'montando o quarto…');
   game.room = new Room(scene, renderer);
   await game.setTheme(state.theme, true);
