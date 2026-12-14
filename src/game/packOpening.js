@@ -15,6 +15,9 @@ import { createRays, createShockwave, hypeText, flash, letterbox, chip } from '.
 import { h, $, hint, fmt, toast } from '../ui/dom.js';
 import { icon3d } from '../ui/icons3d.js';
 
+// Faixa (em metros, a partir da linha pontilhada) por onde o rasgo pode passar seguindo o mouse.
+const TEAR_UP = 0.012, TEAR_DOWN = 0.018;
+
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const LAND = new THREE.Vector3(0.02, DESK_Y, -0.52);
 const STACK_Z = -0.27;
@@ -221,15 +224,19 @@ export class PackOpening {
     g.interaction.setHover(null);
     this.glowTween = gsap.to(this.P.tearGlow.material, { opacity: 0.7, duration: 0.7, yoyo: true, repeat: -1, ease: 'sine.inOut' });
     let lastX = null, moved = 0, lastSound = 0;
+    // O rasgo segue o caminho do mouse: o avanço vem do arrasto na horizontal e a
+    // altura de cada trecho vem de onde o ponteiro está sobre o pacote.
+    this.tearPath = [];
     g.interaction.dragHandlers = {
-      down: (e) => { lastX = e.clientX; moved = 0; },
+      down: (e) => { lastX = e.clientX; moved = 0; this.tearPath.length || this.tearPath.push([-PACK.w / 2, this.pointerTearY(e)]); },
       move: (e) => {
         if (lastX === null || this.phase !== 'tear') return;
         const dx = Math.abs(e.clientX - lastX);
         lastX = e.clientX;
         moved += dx;
+        if (moved > 6 && this.glowTween) { this.glowTween.kill(); this.glowTween = null; gsap.to(this.P.tearGlow.material, { opacity: 0, duration: 0.2 }); }
         const inc = dx / (innerWidth * 0.32);
-        this.setTear(this.tearProgress + inc);
+        this.setTear(this.tearProgress + inc, false, this.pointerTearY(e));
         if (this.tearProgress - lastSound > 0.07) {
           lastSound = this.tearProgress;
           sfx.tear(Math.min(1.5, 0.6 + dx / 20));
@@ -254,16 +261,59 @@ export class PackOpening {
     });
   }
 
-  setTear(p, auto = false) {
+  // Altura (local do pacote) onde o ponteiro cruza o plano do pacote, presa numa faixa perto do topo.
+  pointerTearY(e) {
+    const g = this.game, grp = this.P.group;
+    const ndc = new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera(ndc, g.camera);
+    grp.updateMatrixWorld();
+    const n = new THREE.Vector3(0, 0, 1).transformDirection(grp.matrixWorld);
+    const o = new THREE.Vector3().setFromMatrixPosition(grp.matrixWorld);
+    const hit = ray.ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(n, o), new THREE.Vector3());
+    const last = this.tearPath?.at(-1)?.[1] ?? PACK.tearY;
+    if (!hit) return last;
+    const y = grp.worldToLocal(hit).y;
+    return Math.min(PACK.tearY + TEAR_UP, Math.max(PACK.tearY - TEAR_DOWN, y));
+  }
+
+  // Linha do rasgo como função de x: segmentos entre os pontos do caminho; depois do último, reto.
+  tearCut() {
+    const pts = this.tearPath;
+    if (!pts?.length) return () => PACK.tearY;
+    return (x) => {
+      if (x <= pts[0][0]) return pts[0][1];
+      for (let i = 1; i < pts.length; i++) {
+        if (x <= pts[i][0]) {
+          const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+          return y0 + (y1 - y0) * ((x - x0) / Math.max(1e-6, x1 - x0));
+        }
+      }
+      return pts[pts.length - 1][1];
+    };
+  }
+
+  setTear(p, auto = false, py = undefined) {
     if (this.phase !== 'tear' && !auto) return;
     p = Math.min(1, p);
+    const fx = -PACK.w / 2 + p * PACK.w;
+    const path = (this.tearPath ||= []);
+    if (!path.length) path.push([-PACK.w / 2, py ?? PACK.tearY]);
+    const [lx, ly] = path[path.length - 1];
+    if (fx - lx > 0.0025 || p >= 1) {
+      // suaviza a mão e deixa a borda irregular como papel rasgado
+      let ty = py === undefined ? ly + Math.sin(fx * 260) * 0.0012 : ly + (py - ly) * 0.55;
+      ty += (Math.random() - 0.5) * 0.0014;
+      ty = Math.min(PACK.tearY + TEAR_UP, Math.max(PACK.tearY - TEAR_DOWN, ty));
+      path.push([p >= 1 ? PACK.w / 2 : fx, ty]);
+      this.P.setCut(this.tearCut());
+    }
     this.tearProgress = p;
     const sp = this.P.stripPivot;
     sp.rotation.z = -p * 0.55;
     sp.rotation.x = -p * 0.25;
     sp.position.z = p * 0.004;
-    const fx = -PACK.w / 2 + p * PACK.w;
-    const wp = new THREE.Vector3(fx, PACK.tearY, PACK.puff * 0.6);
+    const wp = new THREE.Vector3(fx, this.tearCut()(fx), PACK.puff * 0.6);
     this.P.group.localToWorld(wp);
     if (Math.random() < 0.6) this.game.particles.emit({ position: wp, count: 2, colors: [...this.pack.colors, '#ffffff'], speed: 0.25, gravity: -0.6, life: 0.7, size: 0.004, shape: 2, drag: 1 });
     this.P.group.position.x = Math.sin(p * 40) * 0.0012 * (1 - p);
@@ -289,7 +339,7 @@ export class PackOpening {
     gsap.to(sp.position, { x: '+=0.12', y: '+=0.09', z: '+=0.03', duration: 0.9, ease: 'power2.out' });
     gsap.to(sp.rotation, { z: -2.8, x: -1.2, y: 0.8, duration: 0.9, ease: 'power2.out' });
     gsap.to(sp.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.5, delay: 0.5, ease: 'power2.in', onComplete: () => sp.removeFromParent() });
-    const wp = new THREE.Vector3(0, PACK.tearY, 0);
+    const wp = new THREE.Vector3(0, this.tearCut()(0), 0);
     this.P.group.localToWorld(wp);
     g.particles.emit({ position: wp, count: 40, colors: [...this.pack.colors, '#ffffff'], speed: 0.4, gravity: -0.8, life: 1, size: 0.005, shape: 2, box: new THREE.Vector3(PACK.w, 0.005, 0.01) });
     await wait(250);

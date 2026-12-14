@@ -93,13 +93,17 @@ function packCanvas(pack) {
 }
 
 // superfície com "almofada": z = sign * puff * perfil(x) * perfil(y)
+// y0 e y1 podem ser números ou funções de x (a borda do rasgo é uma linha qualquer).
 function surface(x0, x1, y0, y1, sign, segX = 18, segY = 10) {
   const { w, h, puff } = PACK;
+  const Y0 = typeof y0 === 'function' ? y0 : () => y0;
+  const Y1 = typeof y1 === 'function' ? y1 : () => y1;
   const pos = [], uv = [], idx = [];
   for (let j = 0; j <= segY; j++) {
     for (let i = 0; i <= segX; i++) {
       const x = x0 + (x1 - x0) * (i / segX);
-      const y = y0 + (y1 - y0) * (j / segY);
+      const a = Y0(x), b = Y1(x);
+      const y = a + (b - a) * (j / segY);
       const px = 1 - Math.pow(Math.abs((2 * x) / w), 6);
       const sealDist = h / 2 - Math.abs(y);
       const py = Math.min(1, Math.max(0, (sealDist - 0.006) / 0.03));
@@ -131,33 +135,38 @@ export function createPack(pack) {
     clearcoat: 0.8, clearcoatRoughness: 0.15, side: THREE.DoubleSide, transparent: true,
   });
   const { w, h, tearY } = PACK;
-  const group = new THREE.Group();
-  const body = new THREE.Group();
-  body.add(new THREE.Mesh(surface(-w / 2, w / 2, -h / 2, tearY, 1, 18, 18), mat));
-  body.add(new THREE.Mesh(surface(-w / 2, w / 2, -h / 2, tearY, -1, 18, 18), mat));
-  // pivô da tira no lado direito
-  const stripPivot = new THREE.Group();
-  stripPivot.position.set(w / 2, tearY, 0);
-  const strip = new THREE.Group();
-  strip.position.set(-w / 2, -tearY, 0);
-  strip.add(new THREE.Mesh(surface(-w / 2, w / 2, tearY, h / 2, 1, 18, 4), mat));
-  strip.add(new THREE.Mesh(surface(-w / 2, w / 2, tearY, h / 2, -1, 18, 4), mat));
-  stripPivot.add(strip);
-  group.add(body, stripPivot);
   mat.side = THREE.FrontSide;
   const inner = new THREE.MeshStandardMaterial({ color: '#d9dde6', metalness: 1, roughness: 0.32, side: THREE.BackSide });
-  const meshes = [];
-  group.traverse((o) => o.isMesh && meshes.push(o));
-  for (const m of meshes) {
-    m.castShadow = true;
-    m.receiveShadow = true;
-    const back = new THREE.Mesh(m.geometry, inner);
-    m.parent.add(back);
-  }
+  const group = new THREE.Group();
+  const body = new THREE.Group();
+  // pivô da tira no lado direito
+  const stripPivot = new THREE.Group();
+  const strip = new THREE.Group();
+  stripPivot.add(strip);
+  group.add(body, stripPivot);
+  // cada face: malha da frente + malha interna (metálica) com a mesma geometria
+  const face = (parent) => {
+    const f = new THREE.Mesh(undefined, mat), b = new THREE.Mesh(undefined, inner);
+    for (const m of [f, b]) { m.castShadow = true; m.receiveShadow = true; }
+    parent.add(f, b);
+    return (geom) => { f.geometry.dispose(); f.geometry = geom; b.geometry = geom; };
+  };
+  const bodyF = face(body), bodyB = face(body), stripF = face(strip), stripB = face(strip);
+  // Refaz as malhas com o rasgo seguindo cut(x) (coordenadas locais do pacote).
+  const setCut = (cut) => {
+    bodyF(surface(-w / 2, w / 2, -h / 2, cut, 1, 28, 18));
+    bodyB(surface(-w / 2, w / 2, -h / 2, cut, -1, 28, 18));
+    stripF(surface(-w / 2, w / 2, cut, h / 2, 1, 28, 4));
+    stripB(surface(-w / 2, w / 2, cut, h / 2, -1, 28, 4));
+    const yR = cut(w / 2);
+    stripPivot.position.set(w / 2, yR, 0);
+    strip.position.set(-w / 2, -yR, 0);
+  };
+  setCut(() => tearY);
   // brilho de borda (para "segure aqui")
   const glowMat = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
   const tearGlow = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.02, 0.006), glowMat);
   tearGlow.position.set(0, tearY, PACK.puff + 0.001);
   group.add(tearGlow);
-  return { group, body, stripPivot, strip, mat, tearGlow, dispose: () => { tex.dispose(); mat.dispose(); inner.dispose(); } };
+  return { group, body, stripPivot, strip, mat, tearGlow, setCut, dispose: () => { tex.dispose(); mat.dispose(); inner.dispose(); } };
 }
