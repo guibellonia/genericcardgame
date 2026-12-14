@@ -1,4 +1,5 @@
-// Áudio 100% sintetizado (WebAudio) — sem arquivos externos.
+// Áudio: efeitos gravados em public/sfx/*.mp3 (ElevenLabs) quando existem;
+// sem o arquivo, cai no som sintetizado (WebAudio). A música é gerada.
 import { state } from './state.js';
 
 let ctx = null;
@@ -22,6 +23,7 @@ export function initAudio() {
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   applyVolume();
   startMusic();
+  loadSamples();
 }
 
 export function applyVolume() {
@@ -74,7 +76,7 @@ function noise({ dur = 0.3, vol = 0.2, type = 'bandpass', freq = 1200, to = null
   s.stop(t + attack + dur + 0.05);
 }
 
-export const sfx = {
+const synth = {
   click: () => tone({ freq: 880, to: 660, type: 'triangle', dur: 0.06, vol: 0.12 }),
   hover: () => tone({ freq: 1400, type: 'sine', dur: 0.03, vol: 0.04 }),
   open: () => { tone({ freq: 520, to: 780, type: 'sine', dur: 0.15, vol: 0.12 }); tone({ freq: 780, to: 1040, dur: 0.15, vol: 0.08, delay: 0.06 }); },
@@ -101,6 +103,80 @@ export const sfx = {
   zap: () => { tone({ freq: 1800, to: 200, type: 'sawtooth', dur: 0.2, vol: 0.08 }); noise({ dur: 0.2, vol: 0.12, type: 'highpass', freq: 3000 }); },
   charge: (dur = 1) => tone({ freq: 200, to: 1200, type: 'triangle', dur, vol: 0.08, attack: dur * 0.8 }),
   magic: () => [0, 3, 7, 10].forEach((s, i) => tone({ freq: 880 * Math.pow(2, s / 12), dur: 0.5, vol: 0.06, delay: i * 0.05 })),
+};
+
+// ---- efeitos gravados ----
+const SAMPLE_NAMES = ['click', 'open', 'close', 'whoosh', 'swoosh', 'thud', 'tear', 'rip', 'flip', 'slide', 'sparkle', 'chime',
+  'fanfare', 'riser', 'boom', 'heartbeat', 'coin', 'error', 'notify', 'hit', 'zap', 'charge', 'magic'];
+const samples = new Map();
+let lastTear = 0;
+
+function loadSamples() {
+  for (const name of SAMPLE_NAMES) {
+    fetch(`sfx/${name}.mp3`)
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
+      .then((b) => ctx.decodeAudioData(b))
+      .then((buf) => samples.set(name, buf))
+      .catch(() => {});
+  }
+}
+
+// toca um efeito gravado; devolve false se ele não existir (aí usa o sintetizado)
+function play(name, { vol = 1, rate = 1, offset = 0, dur = null, jitter = 0.04 } = {}) {
+  const buf = ctx && samples.get(name);
+  if (!buf) return false;
+  const t = now();
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  src.playbackRate.value = rate * (1 + (Math.random() * 2 - 1) * jitter);
+  const g = ctx.createGain();
+  g.gain.value = vol;
+  src.connect(g).connect(sfxBus);
+  const len = dur ?? (buf.duration - offset) / src.playbackRate.value;
+  if (dur) {
+    g.gain.setValueAtTime(vol, t + Math.max(0, len - 0.06));
+    g.gain.linearRampToValueAtTime(0.0001, t + len);
+  }
+  src.start(t, offset);
+  src.stop(t + len + 0.02);
+  return true;
+}
+
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const fit = (name, dur) => clamp((samples.get(name)?.duration ?? dur) / dur, 0.6, 2.2);
+
+export const sfx = {
+  ...synth,
+  click: () => play('click', { vol: 0.7 }) || synth.click(),
+  open: () => play('open', { vol: 0.7 }) || synth.open(),
+  close: () => play('close', { vol: 0.7 }) || synth.close(),
+  whoosh: (v = 0.25, dur = 0.45) => play('whoosh', { vol: clamp(v * 3.2, 0.2, 1.2), rate: fit('whoosh', dur) }) || synth.whoosh(v, dur),
+  swoosh: () => play('swoosh', { vol: 0.8 }) || synth.swoosh(),
+  thud: () => play('thud', { vol: 1 }) || synth.thud(),
+  tear: (intensity = 1) => {
+    const buf = samples.get('tear');
+    if (!buf) return synth.tear(intensity);
+    const t = performance.now();
+    if (t - lastTear < 90) return;
+    lastTear = t;
+    play('tear', { vol: 0.5 + 0.5 * clamp(intensity, 0, 1.5), offset: Math.random() * Math.max(0, buf.duration - 0.2), dur: 0.16, jitter: 0.1 });
+  },
+  rip: () => play('rip', { vol: 1 }) || synth.rip(),
+  flip: () => play('flip', { vol: 0.8, jitter: 0.08 }) || synth.flip(),
+  slide: () => play('slide', { vol: 0.7, jitter: 0.08 }) || synth.slide(),
+  sparkle: (n = 6) => play('sparkle', { vol: clamp(0.4 + n * 0.06, 0.4, 1) }) || synth.sparkle(n),
+  chime: (base = 660) => play('chime', { vol: 0.8, rate: clamp(base / 660, 0.7, 1.6), jitter: 0 }) || synth.chime(base),
+  fanfare: (base = 523) => play('fanfare', { vol: 0.9, rate: clamp(base / 523, 0.8, 1.3), jitter: 0 }) || synth.fanfare(base),
+  riser: (dur = 1.6) => play('riser', { vol: 0.8, rate: fit('riser', dur), dur, jitter: 0 }) || synth.riser(dur),
+  boom: () => play('boom', { vol: 1 }) || synth.boom(),
+  heartbeat: () => play('heartbeat', { vol: 1, jitter: 0 }) || synth.heartbeat(),
+  coin: () => play('coin', { vol: 0.7, jitter: 0.06 }) || synth.coin(),
+  error: () => play('error', { vol: 0.7 }) || synth.error(),
+  notify: () => play('notify', { vol: 0.7, jitter: 0 }) || synth.notify(),
+  hit: (power = 1) => play('hit', { vol: clamp(0.6 * power, 0.3, 1.2), rate: clamp(1.15 - power * 0.15, 0.8, 1.2) }) || synth.hit(power),
+  zap: () => play('zap', { vol: 0.8 }) || synth.zap(),
+  charge: (dur = 1) => play('charge', { vol: 0.8, rate: fit('charge', dur), dur, jitter: 0 }) || synth.charge(dur),
+  magic: () => play('magic', { vol: 0.8 }) || synth.magic(),
 };
 
 // Música ambiente lo-fi gerada (acordes suaves + chiado de vinil).

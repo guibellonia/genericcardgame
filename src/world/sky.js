@@ -7,6 +7,8 @@ const frag = /* glsl */ `
   uniform vec3 top;
   uniform vec3 bottom;
   uniform vec3 extra;
+  uniform sampler2D photo;
+  uniform float usePhoto;
   varying vec2 vUv;
 
   float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -175,6 +177,25 @@ const frag = /* glsl */ `
       col += extra * pow(max(0.0, 1.0 - abs(uv.x - 0.5) * 2.0), 3.0) * (0.5 + 0.5 * sin(uv.x * 40.0 + time * 0.3)) * 0.25;
       col += stars(uv, 60.0) * 0.6 * extra;
     }
+    if (usePhoto > 0.5) {
+      // foto do tema: leve deriva (parallax lento) + clima animado por cima
+      vec2 pu = 0.5 + (uv - 0.5) * 0.94 + vec2(sin(time * 0.04) * 0.012, cos(time * 0.03) * 0.006);
+      vec3 ph = texture2D(photo, pu).rgb * 1.08;
+      if (mode == 4) {
+        ph += snowLayer(uv, 18.0, 0.25) * 0.8 + snowLayer(uv + 0.37, 30.0, 0.15) * 0.5;
+      } else if (mode == 7) {
+        vec2 rp2 = uv * vec2(60.0, 8.0);
+        rp2.y += time * 6.0;
+        ph += step(0.93, hash(floor(rp2))) * smoothstep(0.5, 0.0, abs(fract(rp2.x) - 0.5)) * 0.25;
+      } else if (mode == 8) {
+        vec2 bp2 = uv * vec2(20.0, 10.0);
+        bp2.y -= time * 0.6;
+        ph += step(0.92, hash(floor(bp2))) * smoothstep(0.2, 0.12, abs(length(fract(bp2) - 0.5) - 0.12)) * 0.4;
+      } else if (mode == 1 || mode == 2 || mode == 9) {
+        ph += stars(uv, 70.0) * 0.25 * step(0.55, uv.y);
+      }
+      col = ph;
+    }
     gl_FragColor = vec4(col, 1.0);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -189,6 +210,8 @@ export function createSkyMaterial() {
       top: { value: new THREE.Color() },
       bottom: { value: new THREE.Color() },
       extra: { value: new THREE.Color() },
+      photo: { value: null },
+      usePhoto: { value: 0 },
     },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
     fragmentShader: frag,

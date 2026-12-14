@@ -513,6 +513,7 @@ export class Room {
     s.top.value.set(theme.win.top);
     s.bottom.value.set(theme.win.bottom);
     s.extra.value.set(theme.win.extra);
+    this.loadView(theme.id);
     this.scene.fog = new THREE.Fog(theme.fog, 6, 14);
     this.scene.background = new THREE.Color(theme.fog);
     // objeto temático
@@ -525,6 +526,31 @@ export class Room {
       this.root.add(this.themeProps.group);
       if (this.themeProps.update) this.updaters.push(this.themeProps.update);
     }
+  }
+
+  // vista da janela: foto do tema em public/views/v-<tema>.webp; sem a foto, fica o shader procedural
+  loadView(id) {
+    const s = this.sky.material.uniforms;
+    this._viewCache ??= new Map();
+    this._viewId = id;
+    s.usePhoto.value = 0;
+    const apply = (tex) => {
+      if (this._viewId !== id || !tex) return;
+      s.photo.value = tex;
+      s.usePhoto.value = 1;
+    };
+    if (this._viewCache.has(id)) return apply(this._viewCache.get(id));
+    new THREE.TextureLoader().load(
+      `views/v-${id}.webp`,
+      (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 4;
+        this._viewCache.set(id, tex);
+        apply(tex);
+      },
+      undefined,
+      () => this._viewCache.set(id, null),
+    );
   }
 
   // escurecer o quarto (para hype)
