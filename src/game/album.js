@@ -15,6 +15,7 @@ import { icon3d } from '../ui/icons3d.js';
 import { lineIcon } from '../ui/lineIcons.js';
 import { Card3D } from '../cards/card3d.js';
 import { useHiRes, inspectControls } from '../cards/inspect.js';
+import { Binder3D } from './binder3d.js';
 
 const PER_PAGE = 12;
 
@@ -89,6 +90,49 @@ export class Album {
     });
     this.filters = { rarity: -1, el: '', mine: false, q: '' };
     this.page = 0;
+    this.view = localStorage.getItem('albumView') === 'grid' ? 'grid' : 'binder';
+  }
+
+  // fichário 3D na frente da câmera (padrão) ou grade em tela cheia
+  startBinder() {
+    if (this.binder) return;
+    this.binder = new Binder3D(this.game, { onPick: (c) => this.detail(c) });
+    this.binder.onFlip = () => this.binderPager();
+    this.binder.setData(this.filtered(), new Set(this.deckMode ? state.deck : []));
+    this.binder.attach();
+  }
+
+  stopBinder() {
+    const b = this.binder;
+    if (!b) return;
+    this.binder = null;
+    b.detach().then(() => b.dispose());
+  }
+
+  setView(v) {
+    if (v === this.view) return;
+    this.view = v;
+    localStorage.setItem('albumView', v);
+    this.root.closest('.modal')?.classList.toggle('binder-mode', v === 'binder');
+    this.root.closest('.modal-wrap')?.classList.toggle('binder-wrap', v === 'binder');
+    if (v === 'binder') this.startBinder();
+    else this.stopBinder();
+    sfx.click();
+    this.render();
+  }
+
+  binderPager() {
+    const b = this.binder;
+    if (!b || !this.pager) return;
+    const s = b.spread;
+    const a = Math.max(1, 2 * s), z = Math.min(b.pages, 2 * s + 1);
+    this.pager.innerHTML = '';
+    this.pager.append(
+      h('button', { disabled: s === 0, onclick: () => b.flip(-1), title: 'Página anterior' }, lineIcon('prev')),
+      h('span', {}, a === z ? `página ${a} de ${b.pages}` : `páginas ${a}–${z} de ${b.pages}`),
+      h('button', { disabled: s >= b.spreads - 1, onclick: () => b.flip(1), title: 'Próxima página' }, lineIcon('next')),
+      h('small', { class: 'pager-tip' }, 'arraste ou use ← → para virar'),
+    );
   }
 
   worldPos() {
@@ -112,14 +156,20 @@ export class Album {
     g.rig.setInfluence(0.2, 0.6);
     await new Promise((r) => setTimeout(r, 380));
     this.root = h('div', { class: 'album' });
+    const binder = this.view === 'binder';
     this.close = openModal(this.root, {
-      cls: 'album-modal',
+      cls: 'album-modal' + (binder ? ' binder-mode' : ''),
       onClose: () => {
+        this.stopBinder();
         gsap.to(this.coverPivot.rotation, { z: 0, duration: 0.7, ease: 'power3.inOut', delay: 0.1 });
         g.rig.setInfluence(1, 0.8);
         g.setMode('idle');
       },
     });
+    if (binder) {
+      this.root.closest('.modal-wrap')?.classList.add('binder-wrap');
+      this.startBinder();
+    }
     this.render();
   }
 
@@ -150,6 +200,10 @@ export class Album {
         h('select', { onchange: (e) => { this.filters.el = e.target.value; this.page = 0; this.render(); } },
           h('option', { value: '' }, 'Todos elementos'), ELEMENT_KEYS.map((k) => h('option', { value: k, selected: this.filters.el === k }, ELEMENTS[k].name))),
         h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: this.filters.mine, onchange: (e) => { this.filters.mine = e.target.checked; this.page = 0; this.render(); } }), 'só as minhas'),
+        h('div', { class: 'view-toggle' },
+          h('button', { class: this.view === 'binder' ? 'on' : '', onclick: () => this.setView('binder') }, 'Fichário'),
+          h('button', { class: this.view === 'grid' ? 'on' : '', onclick: () => this.setView('grid') }, 'Grade'),
+        ),
         h('button', { class: 'close-x', title: 'Fechar', onclick: () => this.close() }, lineIcon('close')),
       ),
     );
@@ -160,6 +214,15 @@ export class Album {
   }
 
   renderGrid(dir = 0) {
+    if (this.binder) {
+      this.gridWrap.innerHTML = '';
+      const sig = JSON.stringify(this.filters);
+      if (sig !== this._binderSig) this.binder.spread = 0;
+      this._binderSig = sig;
+      this.binder.setData(this.filtered(), new Set(this.deckMode ? state.deck : []));
+      this.binderPager();
+      return;
+    }
     const list = this.filtered();
     const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
     this.page = Math.max(0, Math.min(this.page, pages - 1));
@@ -219,6 +282,7 @@ export class Album {
     this.inspecting = true;
     const wraps = [...document.querySelectorAll('#overlay-layer .modal-wrap')];
     wraps.forEach((w) => (w.style.visibility = 'hidden'));
+    if (this.binder) this.binder.group.visible = false;
     const c3 = new Card3D(card, variant);
     g.packs.hand.add(c3.group);
     c3.group.position.set(0, -0.16, -0.2);
@@ -250,6 +314,7 @@ export class Album {
       await gsap.to(c3.group.position, { y: -0.16, duration: 0.45, ease: 'power3.in', overwrite: 'auto' });
       c3.dispose();
       wraps.forEach((w) => (w.style.visibility = ''));
+      if (this.binder) this.binder.group.visible = true;
       this.inspecting = false;
     };
   }

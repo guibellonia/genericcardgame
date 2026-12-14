@@ -351,3 +351,19 @@ body:not([data-mode="idle"]) .turn-btn { opacity: 0; pointer-events: none; trans
 .vs-mid { font: 500 italic clamp(60px, 10vw, 140px) var(--serif); color: #fff; }
 .result-panel { position: fixed; left: 50%; top: 58%; translate: -50% -50%; width: 340px; padding: 28px; border-radius: 16px; text-align: center; background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow); }
 .result-panel h2 { font: 600 36px/1.05 var(--serif); margin: 0 0 6px; }
+
+/* ---------- álbum como fichário 3D ---------- */
+#overlay-layer > .binder-wrap { pointer-events: none; }
+.binder-wrap .modal-back { background: radial-gradient(ellipse at 50% 55%, rgba(10,8,20,.05), rgba(10,8,20,.5)); pointer-events: none; }
+.album-modal.binder-mode { background: transparent; border: 0; box-shadow: none; width: 100vw; max-width: 100vw; height: 100vh; max-height: 100vh; border-radius: 0; pointer-events: none; }
+.binder-mode .album { padding: 18px 24px; justify-content: space-between; }
+.binder-mode .album-head, .binder-mode .pager { pointer-events: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+.binder-mode .album-head { padding: 14px 18px; align-items: center; }
+.binder-mode .album-head h2 { font-size: 26px; }
+.binder-mode .album-book { display: none; }
+.binder-mode .pager { align-self: center; padding: 8px 14px; }
+.pager-tip { color: var(--muted); font-size: 11px; margin-left: 8px; }
+.album-modal:not(.binder-mode) .pager-tip { display: none; }
+.view-toggle { display: flex; border: 1px solid var(--line-2); border-radius: 999px; overflow: hidden; }
+.view-toggle button { padding: 6px 12px; font-size: 13px; border: 0; background: transparent; color: var(--muted); }
+.view-toggle button.on { background: var(--ink); color: var(--paper); }
