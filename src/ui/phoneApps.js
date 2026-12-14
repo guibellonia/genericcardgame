@@ -109,6 +109,8 @@ export class PhoneApps {
         },
       }, icon3d('gift', 22, 'i3d inl'), 'Pegar bônus diário (+250)'),
       state.freePack && h('button', { class: 'ph-banner gold', onclick: () => this.show('shop') }, icon3d('package', 22, 'i3d inl'), 'Você tem 1 pacote grátis!'),
+      state.pendingPacks?.length > 0 && h('button', { class: 'ph-banner gold', onclick: () => this.openPending() }, icon3d('package', 22, 'i3d inl'),
+        state.pendingPacks.length === 1 ? 'Abrir o pacote guardado' : `Abrir os ${state.pendingPacks.length} pacotes guardados`),
       h('div', { class: 'ph-grid' }, APPS.map((a) =>
         h('button', { class: 'app-icon', style: { '--c': a.color }, onclick: () => { sfx.click(); this.show(a.id); } }, h('span', { class: 'ai' }, icon3d(a.ico, 46)), h('small', {}, a.name)),
       )),
@@ -132,17 +134,32 @@ export class PhoneApps {
           return h('div', { class: 'odd-row' }, h('span', { style: { color: R.color === '#000000' ? '#fff' : R.color } }, R.name), h('small', {}, pr >= 0.01 ? pr.toFixed(pr < 1 ? 3 : 1) + '%' : '< 0.01%'));
         }),
       );
+      let qty = 1;
+      const qtyLabel = h('b', { class: 'qty-n' }, '1');
+      const priceLabel = h('span', {}, h('i', { class: 'coin-ico' }), fmt(p.price));
+      const buyBtn = h('button', {
+        class: 'buy' + (free ? ' free' : ''),
+        disabled: !free && state.coins < p.price,
+        onclick: () => this.buyPack(p, free, free ? 1 : qty),
+      }, free ? 'GRÁTIS' : priceLabel);
+      const setQty = (n) => {
+        qty = Math.max(1, Math.min(10, n));
+        qtyLabel.textContent = qty;
+        priceLabel.lastChild.textContent = fmt(p.price * qty);
+        buyBtn.disabled = state.coins < p.price * qty;
+      };
+      const stepper = !free && h('div', { class: 'qty' },
+        h('button', { title: 'Menos', onclick: () => { sfx.click(); setQty(qty - 1); } }, '−'),
+        qtyLabel,
+        h('button', { title: 'Mais', onclick: () => { sfx.click(); setQty(qty + 1); } }, '+'),
+      );
       const card = h('div', { class: 'pack-card', style: { '--a': p.colors[0], '--b': p.colors[1] } },
         h('div', { class: 'pack-art' }, h('span', {}, 'SUPER'), h('span', {}, 'PACK'), h('i', {}, p.name.replace('Pacote ', ''))),
         h('div', { class: 'pack-info' },
           h('b', {}, p.name),
           h('small', {}, p.desc),
           h('button', { class: 'link', onclick: () => odds.classList.toggle('hidden') }, 'ver chances'),
-          h('button', {
-            class: 'buy' + (free ? ' free' : ''),
-            disabled: !free && state.coins < p.price,
-            onclick: () => this.buyPack(p, free),
-          }, free ? 'GRÁTIS' : h('span', {}, h('i', { class: 'coin-ico' }), fmt(p.price))),
+          h('div', { class: 'buy-row' }, stepper, buyBtn),
         ),
       );
       body.append(card, odds);
@@ -150,19 +167,26 @@ export class PhoneApps {
     body.append(h('p', { class: 'ph-note' }, 'Variantes: Holográfica · Shiny · Dourada · Diamante — cada uma aumenta a raridade.'));
   }
 
-  buyPack(p, free) {
+  buyPack(p, free, qty = 1) {
     if (this.game.mode !== 'phone') return;
-    if (!free && !spend(p.price)) {
+    if (!free && !spend(p.price * qty)) {
       sfx.error();
       return;
     }
-    if (free) {
-      state.freePack = false;
-      save();
-    }
+    if (free) state.freePack = false;
+    (state.pendingPacks ||= []).push(...Array(qty).fill(p.id));
+    save();
     sfx.coin();
-    bus.emit('pack-bought', p);
-    this.phone.close(() => this.game.packs.drop(p));
+    for (let i = 0; i < qty; i++) bus.emit('pack-bought', p);
+    this.openPending();
+  }
+
+  // Fecha o celular e derruba na mesa todos os pacotes comprados e ainda não abertos.
+  openPending() {
+    if (this.game.mode !== 'phone') return;
+    const packs = this.game.packs.pendingList();
+    if (!packs.length) return;
+    this.phone.close(() => this.game.packs.dropMany(packs));
   }
 
   // ---------------- MERCADO ----------------

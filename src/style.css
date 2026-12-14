@@ -177,6 +177,11 @@ body:not([data-mode="idle"]) .turn-btn { opacity: 0; pointer-events: none; trans
 .pack-info { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; justify-content: center; }
 .pack-info b { font: 600 20px/1.1 var(--serif); }
 .pack-info small { color: var(--muted); }
+.buy-row { display: flex; align-items: center; gap: 8px; }
+.qty { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 999px; background: #eeeef2; }
+.qty button { width: 26px; height: 26px; border-radius: 50%; font-size: 16px; line-height: 1; }
+.qty button:hover { background: #fff; }
+.qty-n { min-width: 16px; text-align: center; font-size: 13px; }
 .odds { padding: 8px 14px; margin: -2px 0 10px; border-radius: 12px; background: #fff; font-size: 12px; }
 .odd-row { display: flex; justify-content: space-between; padding: 2px 0; }
 .tabs { display: flex; gap: 2px; padding: 2px; border-radius: 10px; background: #e3e3e8; margin-bottom: 10px; }

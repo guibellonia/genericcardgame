@@ -22,6 +22,7 @@ function fresh() {
     settings: { volume: 0.7, music: 0.35, muted: false, quality: 'high' },
     tutorialDone: false,
     freePack: true,
+    pendingPacks: [], // ids de pacotes comprados e ainda não abertos
     lastDaily: 0,
     name: 'Jogador' + Math.floor(Math.random() * 9000 + 1000),
   };

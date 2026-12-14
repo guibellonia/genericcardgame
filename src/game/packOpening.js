@@ -5,7 +5,7 @@ import { createPack, PACK } from './pack3d.js';
 import { Card3D, CARD_SIZE } from '../cards/card3d.js';
 import { DESK_Y } from '../world/room.js';
 import { POSES } from '../player/cameraRig.js';
-import { RARITIES, VARIANTS, rollRarity, rollVariant, hypeLevel, rarityLabel, oddsOneIn, formatOdds, cardValue, effectiveScore } from '../data/rarities.js';
+import { PACKS, RARITIES, VARIANTS, rollRarity, rollVariant, hypeLevel, rarityLabel, oddsOneIn, formatOdds, cardValue, effectiveScore } from '../data/rarities.js';
 import { BY_RARITY, keyOf } from '../data/catalog.js';
 import { ELEMENTS } from '../data/elements.js';
 import { state, save, addCard, ownsAny, checkAchievements } from '../core/state.js';
@@ -50,8 +50,69 @@ export class PackOpening {
     });
   }
 
+  // ---------- 0. vários pacotes ----------
+  // Pacotes comprados e ainda não abertos ficam em state.pendingPacks (ids), para não se perderem.
+  // O primeiro cai na frente; os outros caem numa pilha ao lado e são abertos um por um.
+  dropMany(packs) {
+    if (!packs.length) return;
+    const [first, ...rest] = packs;
+    return this.drop(first, rest);
+  }
+
+  pendingList() {
+    return (state.pendingPacks || []).map((id) => PACKS.find((p) => p.id === id)).filter(Boolean);
+  }
+
+  consumePending(pack) {
+    const list = (state.pendingPacks ||= []);
+    const i = list.indexOf(pack.id);
+    if (i >= 0) list.splice(i, 1);
+  }
+
+  pileSlot(i) {
+    return new THREE.Vector3(LAND.x + 0.15, LAND.y + 0.012 + i * 0.023, LAND.z + 0.03);
+  }
+
+  async dropPile(rest) {
+    this.pile ||= [];
+    for (const pack of rest) {
+      const P = createPack(pack);
+      const slot = this.pileSlot(this.pile.length);
+      this.pile.push({ pack, P });
+      P.group.position.set(slot.x, 2.15, slot.z);
+      P.group.rotation.set(0.6, 0.4, 0.3);
+      P.group.scale.setScalar(0.001);
+      this.game.scene.add(P.group);
+      gsap.to(P.group.scale, { x: 1, y: 1, z: 1, duration: 0.35, ease: 'power2.out' });
+      sfx.whoosh(0.2, 0.6);
+      this.fall(P.group, slot.y, pack.colors);
+      await wait(280);
+    }
+  }
+
+  // Leva o pacote do topo da pilha para a frente e deixa pronto para abrir.
+  async nextFromPile() {
+    const g = this.game;
+    const { pack, P } = this.pile.pop();
+    g.setMode('pack');
+    this.phase = 'dropping';
+    this.pack = pack;
+    this.P = P;
+    this.roll(pack);
+    g.rig.goTo(POSES.desk, 0.8, 'power2.inOut');
+    const grp = P.group;
+    sfx.whoosh(0.2, 0.6);
+    const tl = gsap.timeline();
+    tl.to(grp.position, { y: grp.position.y + 0.06, duration: 0.25, ease: 'power2.out' });
+    tl.to(grp.position, { x: LAND.x, z: LAND.z, duration: 0.45, ease: 'power2.inOut' });
+    tl.to(grp.position, { y: LAND.y + 0.012, duration: 0.25, ease: 'power2.in' });
+    await tl;
+    sfx.thud();
+    this.waitOnDesk(P, `Clique no pacote · faltam ${this.pile.length}`);
+  }
+
   // ---------- 1. cair do céu ----------
-  async drop(pack) {
+  async drop(pack, rest = []) {
     const g = this.game;
     g.setMode('pack');
     this.phase = 'dropping';
@@ -102,12 +163,19 @@ export class PackOpening {
     sfx.whoosh(0.3, 0.7);
     // queda física
     gsap.to(g.rig.pose, { pitch: POSES.desk.pitch, duration: 1.25, ease: 'power2.inOut', delay: 0.15 });
+    const pileDone = rest.length ? wait(250).then(() => this.dropPile(rest)) : null;
     await this.fall(grp);
     gsap.to(portal.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.5, ease: 'back.in(2)', delay: 0.2, onComplete: () => portal.removeFromParent() });
     gsap.to(beamMat.uniforms.opacity, { value: 0, duration: 0.6 });
     g.rig.setInfluence(1, 1);
+    await pileDone;
+    this.waitOnDesk(P, rest.length ? `Clique no pacote · mais ${rest.length} na pilha` : 'Clique no pacote');
+  }
+
+  waitOnDesk(P, text) {
+    const g = this.game, grp = P.group;
     this.phase = 'onDesk';
-    hint('Clique no pacote');
+    hint(text);
     this.packItem = g.interaction.add(grp, {
       label: 'pegar',
       onHover: (on) => {
@@ -132,16 +200,16 @@ export class PackOpening {
     }
     list.sort((a, b) => a.score - b.score);
     for (const r of list) addCard(r.card.id, r.variant);
+    this.consumePending(pack);
     state.stats.packs++;
     save();
     this.results = list;
   }
 
-  fall(grp) {
+  fall(grp, restY = LAND.y + 0.012, colors = null) {
     return new Promise((resolve) => {
       let v = 0;
       let y = grp.position.y;
-      const restY = LAND.y + 0.012;
       const flatQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, (Math.random() - 0.5) * 0.5));
       const startQ = grp.quaternion.clone();
       const spin = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(4);
@@ -157,7 +225,7 @@ export class PackOpening {
           y = restY;
           if (!landed) {
             landed = true;
-            this.onImpact(grp.position);
+            this.onImpact(grp.position, colors);
           }
           if (Math.abs(v) > 0.25 && bounces < 3) {
             v = -v * 0.32;
@@ -189,12 +257,12 @@ export class PackOpening {
     });
   }
 
-  onImpact(pos) {
+  onImpact(pos, colors = null) {
     const g = this.game;
     sfx.thud();
     g.rig.shake(0.006, 0.4);
     g.particles.ring({ position: pos.clone().add(new THREE.Vector3(0, 0.005, 0)), count: 48, radius: 0.05, speed: 0.35, color: '#fff3d8', size: 0.008, life: 0.7 });
-    g.particles.emit({ position: pos, count: 30, colors: this.pack.colors, speed: 0.5, gravity: -1.2, life: 0.9, size: 0.008, shape: 1 });
+    g.particles.emit({ position: pos, count: 30, colors: colors || this.pack.colors, speed: 0.5, gravity: -1.2, life: 0.9, size: 0.008, shape: 1 });
   }
 
   // ---------- 2. pegar ----------
@@ -661,6 +729,10 @@ export class PackOpening {
     gsap.to(this.rays.material.uniforms.opacity, { value: 0, duration: 0.4 });
     checkAchievements();
     bus.emit('pack-opened', this.results);
+    if (this.pile?.length) {
+      setTimeout(() => this.nextFromPile(), 350);
+      return;
+    }
     g.setMode('idle');
     if (state.stats.packs === 1) toast('Primeiro pacote!', { sub: 'Experimente expor cartas raras na mesa', icon: 'package' });
   }
