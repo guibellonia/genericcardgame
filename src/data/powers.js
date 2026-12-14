@@ -207,10 +207,10 @@ export const bandOfRarity = (r) => (r <= 4 ? 0 : r <= 12 ? 1 : r <= 17 ? 2 : r <
 // Cartas assinatura: fixas no catálogo (algumas com arte gerada por IA).
 // art: caminho em /public/art (opcional). Para adicionar novas artes, ver README.
 export const SIGNATURES = [
-  { name: 'Super Força', el: 'forca', rarity: 0, art: 'art/super-forca-pixel.webp', desc: 'Levanta um carro inteiro. Estaciona errado.' },
+  { name: 'Super Força', el: 'forca', rarity: 0, art: 'art/s-super-forca.webp', desc: 'Levanta um carro inteiro. Estaciona errado.' },
   { name: 'Invisibilidade', el: 'sombra', rarity: 1, desc: 'Desaparece pela metade. A metade de baixo.' },
-  { name: 'Mente do Mundo Invertido', el: 'mente', rarity: 2, art: 'art/mente-invertida.webp', desc: 'Telecinese, luzes piscando e um nariz sangrando.' },
-  { name: 'Código Verde', el: 'tecnologia', rarity: 3, art: 'art/codigo-verde.webp', desc: 'Vê o mundo como código. Desvia de balas por tédio.' },
+  { name: 'Mente do Mundo Invertido', el: 'mente', rarity: 2, art: 'art/s-mente-do-mundo-invertido.webp', desc: 'Telecinese, luzes piscando e um nariz sangrando.' },
+  { name: 'Código Verde', el: 'tecnologia', rarity: 3, art: 'art/s-codigo-verde.webp', desc: 'Vê o mundo como código. Desvia de balas por tédio.' },
   { name: 'Guardião Espectral', el: 'luz', rarity: 4, desc: 'Um cervo de luz que afasta as trevas.' },
   { name: 'Teia Urbana', el: 'tecnologia', rarity: 5, desc: 'Arranha-céus são seu parquinho.' },
   { name: 'Garras de Metal Vivo', el: 'forca', rarity: 6, desc: 'Garras que nunca quebram. Humor que sempre quebra.' },
