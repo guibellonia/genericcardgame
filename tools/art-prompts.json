@@ -1,0 +1,811 @@
+{
+ "recraft": [
+  {
+   "power": "Supervelocidade",
+   "file": "p-supervelocidade.webp",
+   "prompt": "A courier sprinting so fast that afterimages and swirling leaves trail behind them down a quiet street. Cozy slice-of-life anime illustration, soft afternoon light, clean line art, gentle pastel colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Voo",
+   "file": "p-voo.webp",
+   "prompt": "A nervous caped teenager hovering above old rooftops while a flock of pigeons circles around them. 1990s cel anime frame, hand-painted watercolor background, flat cel shading, subtle film grain. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Visão de Raio-X",
+   "file": "p-visao-de-raio-x.webp",
+   "prompt": "A curious kid with softly glowing eyes seeing the skeletons of people walking behind a brick wall. Chibi anime illustration, cute super-deformed proportions, bold clean outlines, simple pastel background. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Teletransporte",
+   "file": "p-teletransporte.webp",
+   "prompt": "A man vanishing in a puff of sparkles on one side of a living room and reappearing on the other side in mismatched socks. Cozy slice-of-life anime illustration, soft afternoon light, clean line art, gentle pastel colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Telecinese",
+   "file": "p-telecinese.webp",
+   "prompt": "A frowning girl concentrating while books, a teapot and a sleepy cat float in the air around her. 1990s cel anime frame, hand-painted watercolor background, flat cel shading, subtle film grain. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Pirocinese",
+   "file": "p-pirocinese.webp",
+   "prompt": "A grinning grill cook lighting a backyard barbecue with a single fiery glance. Chibi anime illustration, cute super-deformed proportions, bold clean outlines, simple pastel background. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Criocinese",
+   "file": "p-criocinese.webp",
+   "prompt": "A kid freezing an entire ice cream cart with a frosty breath, icicles hanging everywhere. Cozy slice-of-life anime illustration, soft afternoon light, clean line art, gentle pastel colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Eletrocinese",
+   "file": "p-eletrocinese.webp",
+   "prompt": "A person charging a phone just by holding it, small blue lightning arcs crawling over their forearms. 1990s cel anime frame, hand-painted watercolor background, flat cel shading, subtle film grain. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Respiração Aquática",
+   "file": "p-respiracao-aquatica.webp",
+   "prompt": "A swimmer without any gear sitting on the sea floor chatting with bored fish. Chibi anime illustration, cute super-deformed proportions, bold clean outlines, simple pastel background. Centered composition, full figure visible with space around it, wordless image. Nostalgic."
+  },
+  {
+   "power": "Elasticidade",
+   "file": "p-elasticidade.webp",
+   "prompt": "An office worker stretching one rubbery arm across a whole office to grab a stapler. Cozy slice-of-life anime illustration, soft afternoon light, clean line art, gentle pastel colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Superaudição",
+   "file": "p-superaudicao.webp",
+   "prompt": "A person cupping huge ears, hearing a distant microwave beep through three apartment walls. 1990s cel anime frame, hand-painted watercolor background, flat cel shading, subtle film grain. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Fala com Animais",
+   "file": "p-fala-com-animais.webp",
+   "prompt": "A woman having a serious conversation with a smug cat that looks back with total disdain. Chibi anime illustration, cute super-deformed proportions, bold clean outlines, simple pastel background. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Fotossíntese",
+   "file": "p-fotossintese.webp",
+   "prompt": "A hero with leafy green hair basking in sunlight on a balcony, eyes closed in bliss. Cozy slice-of-life anime illustration, soft afternoon light, clean line art, gentle pastel colors. Centered composition, full figure visible with space around it, wordless image. Intimate."
+  },
+  {
+   "power": "Duplicação",
+   "file": "p-duplicacao.webp",
+   "prompt": "Five identical copies of the same tired person washing a mountain of dishes together. 1990s cel anime frame, hand-painted watercolor background, flat cel shading, subtle film grain. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Encolhimento",
+   "file": "p-encolhimento.webp",
+   "prompt": "A thumb-sized hero throwing a punch at a giant cockroach on a kitchen floor. Chibi anime illustration, cute super-deformed proportions, bold clean outlines, simple pastel background. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Gigantismo",
+   "file": "p-gigantismo.webp",
+   "prompt": "A gentle giant carefully ducking under a city bridge, trying not to hit the lamp posts. Cozy slice-of-life anime illustration, soft afternoon light, clean line art, gentle pastel colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Fator de Cura",
+   "file": "p-fator-de-cura.webp",
+   "prompt": "A skateboarder in mid-fall whose scraped knee is already sparkling and healing. 1990s cel anime frame, hand-painted watercolor background, flat cel shading, subtle film grain. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Magnetismo",
+   "file": "p-magnetismo.webp",
+   "prompt": "A man in a suit pulling forks, coins and paper bills toward his chest with a magnetic pull. Chibi anime illustration, cute super-deformed proportions, bold clean outlines, simple pastel background. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Sorte Absurda",
+   "file": "p-sorte-absurda.webp",
+   "prompt": "A smiling driver finding the only free parking spot right in front of the door, four-leaf clovers drifting around. Cozy slice-of-life anime illustration, soft afternoon light, clean line art, gentle pastel colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Pele de Pedra",
+   "file": "p-pele-de-pedra.webp",
+   "prompt": "A hero made of cracked granite calmly shrugging off a shower of falling bricks. 1990s cel anime frame, hand-painted watercolor background, flat cel shading, subtle film grain. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Grito Sônico",
+   "file": "p-grito-sonico.webp",
+   "prompt": "A singer whose scream shatters a whole row of windows into glittering shards. Chibi anime illustration, cute super-deformed proportions, bold clean outlines, simple pastel background. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Sombra Viva",
+   "file": "p-sombra-viva.webp",
+   "prompt": "A man walking under a streetlight while his shadow walks off in the opposite direction. Cozy slice-of-life anime illustration, soft afternoon light, clean line art, gentle pastel colors. Centered composition, full figure visible with space around it, wordless image. Melancholic."
+  },
+  {
+   "power": "Hackear Máquinas",
+   "file": "p-hackear-maquinas.webp",
+   "prompt": "A teenager whispering to a friendly wifi router that glows back like a pet. 1990s cel anime frame, hand-painted watercolor background, flat cel shading, subtle film grain. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Precognição",
+   "file": "p-precognicao.webp",
+   "prompt": "A bored moviegoer already knowing the ending, ghostly future film frames floating around their head. Chibi anime illustration, cute super-deformed proportions, bold clean outlines, simple pastel background. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Controle do Vento",
+   "file": "p-controle-do-vento.webp",
+   "prompt": "A woman drying her long hair with a small swirling tornado in her palm. Cozy slice-of-life anime illustration, soft afternoon light, clean line art, gentle pastel colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Hidrocinese",
+   "file": "p-hidrocinese.webp",
+   "prompt": "A man in a raincoat making the falling rain curve around him in a perfect spiral. 1990s cel anime frame, hand-painted watercolor background, flat cel shading, subtle film grain. Centered composition, full figure visible with space around it, wordless image. Nostalgic."
+  },
+  {
+   "power": "Brilho Intenso",
+   "file": "p-brilho-intenso.webp",
+   "prompt": "A person glowing like a paper lantern, lighting up a dark street during a blackout. Chibi anime illustration, cute super-deformed proportions, bold clean outlines, simple pastel background. Centered composition, full figure visible with space around it, wordless image. Intimate."
+  },
+  {
+   "power": "Pulo Gigante",
+   "file": "p-pulo-gigante.webp",
+   "prompt": "A hero leaping over an entire city block in a single jump, knees tucked. Cozy slice-of-life anime illustration, soft afternoon light, clean line art, gentle pastel colors. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Absorção de Energia",
+   "file": "p-absorcao-de-energia.webp",
+   "prompt": "A hero sipping electricity from a wall socket through a bendy straw. 1990s cel anime frame, hand-painted watercolor background, flat cel shading, subtle film grain. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Camuflagem",
+   "file": "p-camuflagem.webp",
+   "prompt": "A person blending perfectly into floral wallpaper, only their eyes and smile visible. Chibi anime illustration, cute super-deformed proportions, bold clean outlines, simple pastel background. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Ecolocalização",
+   "file": "p-ecolocalizacao.webp",
+   "prompt": "A blindfolded hero in a dark cave seeing the walls through rings of sound waves. Cozy slice-of-life anime illustration, soft afternoon light, clean line art, gentle pastel colors. Centered composition, full figure visible with space around it, wordless image. Gritty."
+  },
+  {
+   "power": "Memória Perfeita",
+   "file": "p-memoria-perfeita.webp",
+   "prompt": "A scholar surrounded by hundreds of floating memories shaped like old photographs. 1990s cel anime frame, hand-painted watercolor background, flat cel shading, subtle film grain. Centered composition, full figure visible with space around it, wordless image. Nostalgic."
+  },
+  {
+   "power": "Pausa de Um Segundo",
+   "file": "p-pausa-de-um-segundo.webp",
+   "prompt": "A hero standing perfectly still while raindrops and a falling coffee cup freeze in midair. Chibi anime illustration, cute super-deformed proportions, bold clean outlines, simple pastel background. Centered composition, full figure visible with space around it, wordless image. Intimate."
+  },
+  {
+   "power": "Estômago de Aço",
+   "file": "p-estomago-de-aco.webp",
+   "prompt": "A hero happily eating a strange glowing sandwich straight from an old refrigerator. Cozy slice-of-life anime illustration, soft afternoon light, clean line art, gentle pastel colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Atravessar Paredes",
+   "file": "p-atravessar-paredes.webp",
+   "prompt": "A translucent hero walking halfway through a brick wall. 1990s cel anime frame, hand-painted watercolor background, flat cel shading, subtle film grain. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Visão Noturna",
+   "file": "p-visao-noturna.webp",
+   "prompt": "A hero with glowing green eyes walking calmly through a pitch black forest. Chibi anime illustration, cute super-deformed proportions, bold clean outlines, simple pastel background. Centered composition, full figure visible with space around it, wordless image. Gritty."
+  },
+  {
+   "power": "Controle de Plantas",
+   "file": "p-controle-de-plantas.webp",
+   "prompt": "A gardener conducting giant ferns and vines that dance around her like an orchestra. Cozy slice-of-life anime illustration, soft afternoon light, clean line art, gentle pastel colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Ímã de Gatos",
+   "file": "p-ima-de-gatos.webp",
+   "prompt": "A man walking down a street followed by dozens of cats of every color. 1990s cel anime frame, hand-painted watercolor background, flat cel shading, subtle film grain. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Superagilidade",
+   "file": "p-superagilidade.webp",
+   "prompt": "An acrobat dodging a flying slipper with an impossible backflip. Chibi anime illustration, cute super-deformed proportions, bold clean outlines, simple pastel background. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Bolhas Indestrutíveis",
+   "file": "p-bolhas-indestrutiveis.webp",
+   "prompt": "A child bouncing down a hill inside a giant unbreakable soap bubble. Cozy slice-of-life anime illustration, soft afternoon light, clean line art, gentle pastel colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Origami Vivo",
+   "file": "p-origami-vivo.webp",
+   "prompt": "A person folding paper cranes and a paper dragon that come alive and fly away. 1990s cel anime frame, hand-painted watercolor background, flat cel shading, subtle film grain. Centered composition, full figure visible with space around it, wordless image. Intimate."
+  },
+  {
+   "power": "Tinta Viva",
+   "file": "p-tinta-viva.webp",
+   "prompt": "A painter whose freshly painted fox leaps out of the canvas. Chibi anime illustration, cute super-deformed proportions, bold clean outlines, simple pastel background. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Sintonia de Rádio",
+   "file": "p-sintonia-de-radio.webp",
+   "prompt": "A person with radio antennae on their head hearing every station at once, sound waves swirling. Cozy slice-of-life anime illustration, soft afternoon light, clean line art, gentle pastel colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Pele Espelhada",
+   "file": "p-pele-espelhada.webp",
+   "prompt": "A hero with chrome mirror skin reflecting a startled crowd. 1990s cel anime frame, hand-painted watercolor background, flat cel shading, subtle film grain. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Controle de Areia",
+   "file": "p-controle-de-areia.webp",
+   "prompt": "A beachgoer raising a towering sandcastle with a single wave of the hand. Chibi anime illustration, cute super-deformed proportions, bold clean outlines, simple pastel background. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Faro Canino",
+   "file": "p-faro-canino.webp",
+   "prompt": "A detective sniffing the air and following a glowing scent trail toward a cheese bread. Cozy slice-of-life anime illustration, soft afternoon light, clean line art, gentle pastel colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Dobrar Metal",
+   "file": "p-dobrar-metal.webp",
+   "prompt": "A strongman bending steel spoons into an elegant sculpture. 1990s cel anime frame, hand-painted watercolor background, flat cel shading, subtle film grain. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Mãos de Lava",
+   "file": "p-maos-de-lava.webp",
+   "prompt": "A hero with glowing molten hands accidentally melting a doorknob. Chibi anime illustration, cute super-deformed proportions, bold clean outlines, simple pastel background. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Hálito Congelante",
+   "file": "p-halito-congelante.webp",
+   "prompt": "A man blowing frost onto a soda can, snowflakes forming in the air. Cozy slice-of-life anime illustration, soft afternoon light, clean line art, gentle pastel colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Neblina Portátil",
+   "file": "p-neblina-portatil.webp",
+   "prompt": "A person disappearing into their own small personal cloud of fog. 1990s cel anime frame, hand-painted watercolor background, flat cel shading, subtle film grain. Centered composition, full figure visible with space around it, wordless image. Melancholic."
+  },
+  {
+   "power": "Choque Estático",
+   "file": "p-choque-estatico.webp",
+   "prompt": "Two friends hugging while static sparks crackle between them and their hair stands up. Chibi anime illustration, cute super-deformed proportions, bold clean outlines, simple pastel background. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Ilusão Óptica",
+   "file": "p-ilusao-optica.webp",
+   "prompt": "A magician standing among impossible staircases and looping optical illusions. Cozy slice-of-life anime illustration, soft afternoon light, clean line art, gentle pastel colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Relógio Interno",
+   "file": "p-relogio-interno.webp",
+   "prompt": "A punctual hero with brass clock gears visible inside their chest. 1990s cel anime frame, hand-painted watercolor background, flat cel shading, subtle film grain. Centered composition, full figure visible with space around it, wordless image. Nostalgic."
+  },
+  {
+   "power": "Gravidade Leve",
+   "file": "p-gravidade-leve.webp",
+   "prompt": "A person floating two centimeters above the floor while calmly reading a book. Chibi anime illustration, cute super-deformed proportions, bold clean outlines, simple pastel background. Centered composition, full figure visible with space around it, wordless image. Intimate."
+  },
+  {
+   "power": "Escudo de Energia",
+   "file": "p-escudo-de-energia.webp",
+   "prompt": "A hero holding up a glowing dome shield against a heavy hailstorm. Cozy slice-of-life anime illustration, soft afternoon light, clean line art, gentle pastel colors. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Ondas de Calor",
+   "file": "p-ondas-de-calor.webp",
+   "prompt": "A hero radiating shimmering heat waves that melt nearby ice cubes and bend the air. 1990s cel anime frame, hand-painted watercolor background, flat cel shading, subtle film grain. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Drone Companheiro",
+   "file": "p-drone-companheiro.webp",
+   "prompt": "A kid with a tiny loyal robot drone beeping happily on their shoulder. Chibi anime illustration, cute super-deformed proportions, bold clean outlines, simple pastel background. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Café Infinito",
+   "file": "p-cafe-infinito.webp",
+   "prompt": "A sleepy office worker holding an enormous steaming coffee mug that pours an endless river of coffee around the room. Cozy slice-of-life anime illustration, soft afternoon light, clean line art, gentle pastel colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Fúria Esmeralda",
+   "file": "p-furia-esmeralda.webp",
+   "prompt": "A mild scientist mid-transformation into a towering stone-skinned brute with glowing green veins, torn shirt, clenched fists, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Anel da Vontade",
+   "file": "p-anel-da-vontade.webp",
+   "prompt": "A young pilot whose glowing ring projects a giant hammer made of pure light, original character design. Cinematic anime film still, detailed painted background, warm rim lighting, rich colors. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Reino Quântico",
+   "file": "p-reino-quantico.webp",
+   "prompt": "A hero in a sleek helmet shrinking into a swirling subatomic world of glowing particles, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Ethereal."
+  },
+  {
+   "power": "Armadura de Reator",
+   "file": "p-armadura-de-reator.webp",
+   "prompt": "An inventor in a sleek riveted copper exosuit with a glowing core, welding sparks around, original character design. Cinematic anime film still, detailed painted background, warm rim lighting, rich colors. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Escudo Estelar",
+   "file": "p-escudo-estelar.webp",
+   "prompt": "A soldier hero throwing a round bronze shield that ricochets between walls, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Regeneração Sarcástica",
+   "file": "p-regeneracao-sarcastica.webp",
+   "prompt": "A scarred mercenary in a black hoodie grinning while their wounds close on their own, original character design. Cinematic anime film still, detailed painted background, warm rim lighting, rich colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Sabre de Plasma",
+   "file": "p-sabre-de-plasma.webp",
+   "prompt": "A hooded knight igniting a humming beam sword in a dark hangar, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Força Mística",
+   "file": "p-forca-mistica.webp",
+   "prompt": "A robed hermit lifting a crashed starship out of a swamp with one outstretched hand, original character design. Cinematic anime film still, detailed painted background, warm rim lighting, rich colors. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Respiração do Sol",
+   "file": "p-respiracao-do-sol.webp",
+   "prompt": "A young swordsman in a flowing haori slashing in an arc of swirling flames, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Caderno do Destino",
+   "file": "p-caderno-do-destino.webp",
+   "prompt": "A pale student writing in a black notebook while a tall shadowy figure watches over their shoulder, original character design. Cinematic anime film still, detailed painted background, warm rim lighting, rich colors. Centered composition, full figure visible with space around it, wordless image. Gritty."
+  },
+  {
+   "power": "Bola de Chi",
+   "file": "p-bola-de-chi.webp",
+   "prompt": "A martial artist in a white gi thrusting both palms forward, releasing a blue ball of energy, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Cogumelo Gigante",
+   "file": "p-cogumelo-gigante.webp",
+   "prompt": "A young gardener in overalls growing to giant size after eating a glowing spotted mushroom, original character design. Cinematic anime film still, detailed painted background, warm rim lighting, rich colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Pistola de Portais",
+   "file": "p-pistola-de-portais.webp",
+   "prompt": "A scientist firing a strange device that opens two swirling portals on opposite walls, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Cinto de Utilidades",
+   "file": "p-cinto-de-utilidades.webp",
+   "prompt": "A caped vigilante pulling the perfect gadget from a utility belt on a rainy rooftop at night, original character design. Cinematic anime film still, detailed painted background, warm rim lighting, rich colors. Centered composition, full figure visible with space around it, wordless image. Gritty."
+  },
+  {
+   "power": "Laço da Verdade",
+   "file": "p-laco-da-verdade.webp",
+   "prompt": "An amazon warrior in armor swinging a glowing golden lasso around a nervous liar, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Velocidade Azul",
+   "file": "p-velocidade-azul.webp",
+   "prompt": "A spiky-haired runner in bright sneakers blazing through loops on a green hillside, a trail of golden sparks, original character design. Cinematic anime film still, detailed painted background, warm rim lighting, rich colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Tridente das Marés",
+   "file": "p-tridente-das-mares.webp",
+   "prompt": "A bearded sea king raising a golden trident as a giant wave rises behind him, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Visão Laser",
+   "file": "p-visao-laser.webp",
+   "prompt": "A hero with glowing eyes firing twin red beams that cut through a steel beam, original character design. Cinematic anime film still, detailed painted background, warm rim lighting, rich colors. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Rainha do Inverno",
+   "file": "p-rainha-do-inverno.webp",
+   "prompt": "A queen with flowing silver hair raising a crystal ice palace with a sweep of her hands, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Ethereal."
+  },
+  {
+   "power": "Formigamento do Perigo",
+   "file": "p-formigamento-do-perigo.webp",
+   "prompt": "A teenage hero sensing danger, ghostly warning lines radiating from the back of the head, original character design. Cinematic anime film still, detailed painted background, warm rim lighting, rich colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Máscara do Caos",
+   "file": "p-mascara-do-caos.webp",
+   "prompt": "A man wearing a carved wooden trickster mask whose body turns elastic and cartoonish, spinning like a tornado, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Pó de Fada",
+   "file": "p-po-de-fada.webp",
+   "prompt": "A boy in green flying over a night city with a tiny glowing fairy and a trail of golden dust, original character design. Cinematic anime film still, detailed painted background, warm rim lighting, rich colors. Centered composition, full figure visible with space around it, wordless image. Ethereal."
+  },
+  {
+   "power": "Bolso do Futuro",
+   "file": "p-bolso-do-futuro.webp",
+   "prompt": "A chubby round robot companion pulling an impossible gadget out of a magic belly pocket, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Oito Portões",
+   "file": "p-oito-portoes.webp",
+   "prompt": "A martial artist in a training gi bursting with steaming red aura as eight inner gates open, original character design. Cinematic anime film still, detailed painted background, warm rim lighting, rich colors. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Alquimia Equivalente",
+   "file": "p-alquimia-equivalente.webp",
+   "prompt": "A young alchemist clapping hands and transmuting the ground into a stone spear inside a glowing circle, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Poder Herdado",
+   "file": "p-poder-herdado.webp",
+   "prompt": "A determined student with lightning crackling through veins, a passed torch of power glowing in the fist, original character design. Cinematic anime film still, detailed painted background, warm rim lighting, rich colors. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Espírito de Combate",
+   "file": "p-espirito-de-combate.webp",
+   "prompt": "A tall stern fighter with a muscular ghostly guardian spirit throwing a barrage of punches behind him, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Cabine do Tempo",
+   "file": "p-cabine-do-tempo.webp",
+   "prompt": "An eccentric traveler stepping out of an old blue telephone booth into a swirling time vortex, original character design. Cinematic anime film still, detailed painted background, warm rim lighting, rich colors. Centered composition, full figure visible with space around it, wordless image. Nostalgic."
+  },
+  {
+   "power": "Carro a 88 por Hora",
+   "file": "p-carro-a-88-por-hora.webp",
+   "prompt": "A vintage silver sports car leaving fiery tire tracks as it vanishes into a flash of time, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Nostalgic."
+  },
+  {
+   "power": "Simbionte Faminto",
+   "file": "p-simbionte-faminto.webp",
+   "prompt": "A living black goo creature with glowing violet eyes wrapping around its startled host, original character design. Cinematic anime film still, detailed painted background, warm rim lighting, rich colors. Centered composition, full figure visible with space around it, wordless image. Gritty."
+  },
+  {
+   "power": "Motoqueiro em Chamas",
+   "file": "p-motoqueiro-em-chamas.webp",
+   "prompt": "A biker with a flaming skull riding a burning motorcycle on a desert highway at night, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Gritty."
+  },
+  {
+   "power": "Canção de Ninar",
+   "file": "p-cancao-de-ninar.webp",
+   "prompt": "A small fluffy cloud-like creature singing a lullaby while everyone around falls asleep, original character design. Cinematic anime film still, detailed painted background, warm rim lighting, rich colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Bochechas Elétricas",
+   "file": "p-bochechas-eletricas.webp",
+   "prompt": "A fluffy orange squirrel-like creature with a lightning-shaped tail crackling with static electricity, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Esfera de Captura",
+   "file": "p-esfera-de-captura.webp",
+   "prompt": "A young trainer throwing a glowing capsule that opens with a beam of light as a creature materializes, original character design. Cinematic anime film still, detailed painted background, warm rim lighting, rich colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Cajado do Mago Cinzento",
+   "file": "p-cajado-do-mago-cinzento.webp",
+   "prompt": "An old wizard in grey robes standing on a narrow stone bridge raising a glowing staff against a fiery demon, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Anel da Invisibilidade",
+   "file": "p-anel-da-invisibilidade.webp",
+   "prompt": "A small hooded traveler slipping a plain golden ring onto a finger, half of the body already fading, original character design. Cinematic anime film still, detailed painted background, warm rim lighting, rich colors. Centered composition, full figure visible with space around it, wordless image. Melancholic."
+  },
+  {
+   "power": "Asas de Anjo Caído",
+   "file": "p-asas-de-anjo-caido.webp",
+   "prompt": "A fallen angel with black feathered wings kneeling on a ruined cathedral roof, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Melancholic."
+  },
+  {
+   "power": "Martelo Cartoon",
+   "file": "p-martelo-cartoon.webp",
+   "prompt": "A cartoon hero pulling a gigantic wooden mallet out of nowhere and bonking a villain, original character design. Cinematic anime film still, detailed painted background, warm rim lighting, rich colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Vassoura de Corrida",
+   "file": "p-vassoura-de-corrida.webp",
+   "prompt": "A young witch racing on a broomstick through a sky stadium full of cheering crowds, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Transformação Lunar",
+   "file": "p-transformacao-lunar.webp",
+   "prompt": "A magical girl transforming under a full moon amid ribbons and sparkles, original character design. Cinematic anime film still, detailed painted background, warm rim lighting, rich colors. Centered composition, full figure visible with space around it, wordless image. Ethereal."
+  },
+  {
+   "power": "Combo Infinito",
+   "file": "p-combo-infinito.webp",
+   "prompt": "A street fighter landing a never-ending combo of kicks, motion trails looping around the opponent, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Mecha Gigante",
+   "file": "p-mecha-gigante.webp",
+   "prompt": "A pilot climbing into a giant teal and ivory robot standing over a city at sunset, original character design. Cinematic anime film still, detailed painted background, warm rim lighting, rich colors. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Ninja das Sombras",
+   "file": "p-ninja-das-sombras.webp",
+   "prompt": "A ninja creating a crowd of smoke clones on a moonlit rooftop, original character design. Dynamic shonen anime key visual, bold line art, speed lines, vivid cel shading, dramatic perspective. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "power": "Buraco Negro Portátil",
+   "file": "p-buraco-negro-portatil.webp",
+   "prompt": "A figure holding a small black hole in an open hand, light and stars spiraling into it. Epic anime movie key visual, painterly cosmic sky, volumetric light, vast sense of scale. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Supernova Interior",
+   "file": "p-supernova-interior.webp",
+   "prompt": "A hero exploding like a star, rings of fire and light bursting from the chest. Dark seinen anime illustration, heavy ink shadows, gold and deep violet accents, intricate detail. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Tecelagem da Realidade",
+   "file": "p-tecelagem-da-realidade.webp",
+   "prompt": "A weaver pulling a single glowing thread that unravels a city into strands of light. Epic anime movie key visual, painterly cosmic sky, volumetric light, vast sense of scale. Centered composition, full figure visible with space around it, wordless image. Ethereal."
+  },
+  {
+   "power": "Onipresença",
+   "file": "p-onipresenca.webp",
+   "prompt": "The same calm figure standing in dozens of places at once across a vast landscape. Dark seinen anime illustration, heavy ink shadows, gold and deep violet accents, intricate detail. Centered composition, full figure visible with space around it, wordless image. Ethereal."
+  },
+  {
+   "power": "Paradoxo Vivo",
+   "file": "p-paradoxo-vivo.webp",
+   "prompt": "A person shaking hands with an older version of themselves inside a looping clock. Epic anime movie key visual, painterly cosmic sky, volumetric light, vast sense of scale. Centered composition, full figure visible with space around it, wordless image. Ethereal."
+  },
+  {
+   "power": "Multiversalidade",
+   "file": "p-multiversalidade.webp",
+   "prompt": "A hero facing a mirror hall of infinite alternate versions of themselves, each different. Dark seinen anime illustration, heavy ink shadows, gold and deep violet accents, intricate detail. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Coração de Estrela",
+   "file": "p-coracao-de-estrela.webp",
+   "prompt": "A hero holding a burning miniature sun where the heart should be. Epic anime movie key visual, painterly cosmic sky, volumetric light, vast sense of scale. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Entropia Reversa",
+   "file": "p-entropia-reversa.webp",
+   "prompt": "Ruins of a temple reassembling themselves stone by stone around a meditating figure. Dark seinen anime illustration, heavy ink shadows, gold and deep violet accents, intricate detail. Centered composition, full figure visible with space around it, wordless image. Ethereal."
+  },
+  {
+   "power": "Nome Verdadeiro",
+   "file": "p-nome-verdadeiro.webp",
+   "prompt": "A sorcerer speaking a glowing true name that binds a dragon in chains of light. Epic anime movie key visual, painterly cosmic sky, volumetric light, vast sense of scale. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Vácuo Absoluto",
+   "file": "p-vacuo-absoluto.webp",
+   "prompt": "A lone figure standing in an absolute black void, light bending away around them. Dark seinen anime illustration, heavy ink shadows, gold and deep violet accents, intricate detail. Centered composition, full figure visible with space around it, wordless image. Melancholic."
+  },
+  {
+   "power": "Fênix Eterna",
+   "file": "p-fenix-eterna.webp",
+   "prompt": "A woman rising from ashes as a colossal phoenix of fire. Epic anime movie key visual, painterly cosmic sky, volumetric light, vast sense of scale. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Leviatã Abissal",
+   "file": "p-leviata-abissal.webp",
+   "prompt": "An immense sea leviathan whose body forms an entire ocean, a tiny ship on its back. Dark seinen anime illustration, heavy ink shadows, gold and deep violet accents, intricate detail. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Inverno Cósmico",
+   "file": "p-inverno-cosmico.webp",
+   "prompt": "A frost titan freezing a planet in space, ice spreading across its surface. Epic anime movie key visual, painterly cosmic sky, volumetric light, vast sense of scale. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Relâmpago Primordial",
+   "file": "p-relampago-primordial.webp",
+   "prompt": "The first bolt of lightning splitting a primordial sky above a newborn world. Dark seinen anime illustration, heavy ink shadows, gold and deep violet accents, intricate detail. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Mente Colmeia Galáctica",
+   "file": "p-mente-colmeia-galactica.webp",
+   "prompt": "Thousands of glowing beings linked by threads of light into one giant cosmic brain. Epic anime movie key visual, painterly cosmic sky, volumetric light, vast sense of scale. Centered composition, full figure visible with space around it, wordless image. Ethereal."
+  },
+  {
+   "power": "Gênese Verde",
+   "file": "p-genese-verde.webp",
+   "prompt": "A goddess planting a seed that grows a forest across the surface of a barren moon. Dark seinen anime illustration, heavy ink shadows, gold and deep violet accents, intricate detail. Centered composition, full figure visible with space around it, wordless image. Ethereal."
+  },
+  {
+   "power": "Singularidade Tecnológica",
+   "file": "p-singularidade-tecnologica.webp",
+   "prompt": "A towering machine intelligence dreaming galaxies inside its glass circuitry. Epic anime movie key visual, painterly cosmic sky, volumetric light, vast sense of scale. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Ressonância Planetária",
+   "file": "p-ressonancia-planetaria.webp",
+   "prompt": "A hero punching the ground so hard that rings of shockwaves ripple across the whole planet. Dark seinen anime illustration, heavy ink shadows, gold and deep violet accents, intricate detail. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Cronofagia",
+   "file": "p-cronofagia.webp",
+   "prompt": "A shadowy creature devouring golden clock hands that drip like honey. Epic anime movie key visual, painterly cosmic sky, volumetric light, vast sense of scale. Centered composition, full figure visible with space around it, wordless image. Gritty."
+  },
+  {
+   "power": "Arquiteto de Dimensões",
+   "file": "p-arquiteto-de-dimensoes.webp",
+   "prompt": "An architect drafting entire universes as blueprints floating in the air. Dark seinen anime illustration, heavy ink shadows, gold and deep violet accents, intricate detail. Centered composition, full figure visible with space around it, wordless image. Ethereal."
+  },
+  {
+   "power": "Instinto Prateado",
+   "file": "p-instinto-prateado.webp",
+   "prompt": "A calm fighter with silver hair and a silver aura dodging every blow without looking. Epic anime movie key visual, painterly cosmic sky, volumetric light, vast sense of scale. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Infinito Entre Nós",
+   "file": "p-infinito-entre-nos.webp",
+   "prompt": "A calm sorcerer wearing a silk blindfold as fists stop in midair, an invisible infinite gap around him. Dark seinen anime illustration, heavy ink shadows, gold and deep violet accents, intricate detail. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Rei das Sombras Erguidas",
+   "file": "p-rei-das-sombras-erguidas.webp",
+   "prompt": "A hooded hunter raising an army of shadow soldiers from the ground with one command. Epic anime movie key visual, painterly cosmic sky, volumetric light, vast sense of scale. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Espada Que Corta o Destino",
+   "file": "p-espada-que-corta-o-destino.webp",
+   "prompt": "A swordswoman slicing through the glowing threads of fate that bind the world. Dark seinen anime illustration, heavy ink shadows, gold and deep violet accents, intricate detail. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Titã Fundador",
+   "file": "p-tita-fundador.webp",
+   "prompt": "A colossal titan roaring as countless giants awaken inside massive walls. Epic anime movie key visual, painterly cosmic sky, volumetric light, vast sense of scale. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "power": "Olhar Medusa Estelar",
+   "file": "p-olhar-medusa-estelar.webp",
+   "prompt": "A gorgon with serpent hair turning falling stars into stone with a single gaze. Dark seinen anime illustration, heavy ink shadows, gold and deep violet accents, intricate detail. Centered composition, full figure visible with space around it, wordless image. Gritty."
+  },
+  {
+   "power": "Guardião do Multiverso",
+   "file": "p-guardiao-do-multiverso.webp",
+   "prompt": "A watcher in a hooded robe gazing at countless glowing timelines branching like a tree. Epic anime movie key visual, painterly cosmic sky, volumetric light, vast sense of scale. Centered composition, full figure visible with space around it, wordless image. Ethereal."
+  },
+  {
+   "power": "Último Bit",
+   "file": "p-ultimo-bit.webp",
+   "prompt": "A figure pulling the last glowing bit out of a vast simulated world that dissolves into code. Dark seinen anime illustration, heavy ink shadows, gold and deep violet accents, intricate detail. Centered composition, full figure visible with space around it, wordless image. Ethereal."
+  },
+  {
+   "power": "Aurora Infinita",
+   "file": "p-aurora-infinita.webp",
+   "prompt": "A figure walking on an endless ribbon of aurora light across the night sky. Epic anime movie key visual, painterly cosmic sky, volumetric light, vast sense of scale. Centered composition, full figure visible with space around it, wordless image. Ethereal."
+  },
+  {
+   "power": "Maré do Fim do Mundo",
+   "file": "p-mare-do-fim-do-mundo.webp",
+   "prompt": "A tidal wave the size of a continent rising over a tiny lighthouse. Dark seinen anime illustration, heavy ink shadows, gold and deep violet accents, intricate detail. Centered composition, full figure visible with space around it, wordless image. Epic."
+  }
+ ],
+ "krea": [
+  {
+   "signature": "Super Força",
+   "rarity": 0,
+   "file": "s-super-forca.webp",
+   "prompt": "A skinny kid proudly lifting a small car over their head on a sunny street, neighbors staring, original character design. Chibi anime illustration, bold clean outlines, bright pastel colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "signature": "Invisibilidade",
+   "rarity": 1,
+   "file": "s-invisibilidade.webp",
+   "prompt": "A kid whose lower half is fading into dotted outlines while the upper half waves hello, original character design. Cozy slice-of-life anime illustration, soft afternoon light, pastel colors. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "signature": "Mente do Mundo Invertido",
+   "rarity": 2,
+   "file": "s-mente-do-mundo-invertido.webp",
+   "prompt": "A quiet girl with short hair and a nosebleed lifting objects with her mind while string lights flicker in a dark room, original character design. 1980s retro anime still, cel shading, red and teal lighting, film grain. Centered composition, full figure visible with space around it, wordless image. Gritty."
+  },
+  {
+   "signature": "Código Verde",
+   "rarity": 3,
+   "file": "s-codigo-verde.webp",
+   "prompt": "A hacker in a long black coat and small sunglasses seeing the world as falling green code, bullets frozen in the air, original character design. 1990s cyberpunk anime still, cel shading, green monochrome lighting, rain. Centered composition, full figure visible with space around it, wordless image. Gritty."
+  },
+  {
+   "signature": "Guardião Espectral",
+   "rarity": 4,
+   "file": "s-guardiao-espectral.webp",
+   "prompt": "A young wizard summoning a giant translucent silver-blue stag made of light over a misty lake at night, original character design. Fantasy anime film still, soft glow, deep blue night palette. Centered composition, full figure visible with space around it, wordless image. Ethereal."
+  },
+  {
+   "signature": "Teia Urbana",
+   "rarity": 5,
+   "file": "s-teia-urbana.webp",
+   "prompt": "A masked acrobat hero in a charcoal and brick-red suit swinging between skyscrapers on a glowing silk thread at dusk, original character design. Dynamic shonen anime key visual, speed lines, warm sunset rim light. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "signature": "Garras de Metal Vivo",
+   "rarity": 6,
+   "file": "s-garras-de-metal-vivo.webp",
+   "prompt": "A feral hero in a battered bomber jacket with long steel claws extended from each fist, standing in the rain, original character design. Gritty seinen anime illustration, heavy ink shadows, muted colors. Centered composition, full figure visible with space around it, wordless image. Gritty."
+  },
+  {
+   "signature": "Velocista Escarlate",
+   "rarity": 7,
+   "file": "s-velocista-escarlate.webp",
+   "prompt": "A runner in a crimson suit tearing through a city avenue, red lightning trails and blown-back newspapers behind him, original character design. Dynamic shonen anime key visual, motion streaks, vivid cel shading. Centered composition, full figure visible with space around it, wordless image. Urgent."
+  },
+  {
+   "signature": "Punho de Meteoro",
+   "rarity": 8,
+   "file": "s-punho-de-meteoro.webp",
+   "prompt": "A bald hero in a plain white tracksuit and a short cape throwing one calm punch that splits the clouds in half, original character design. Minimalist anime illustration, flat colors, deadpan expression, huge sky. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "signature": "Martelo da Tempestade",
+   "rarity": 9,
+   "file": "s-martelo-da-tempestade.webp",
+   "prompt": "A bearded Norse warrior raising a stone hammer crackling with lightning on a cliff above a stormy sea, original character design. Epic anime movie key visual, storm light, dramatic clouds. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "signature": "Corpo de Borracha",
+   "rarity": 10,
+   "file": "s-corpo-de-borracha.webp",
+   "prompt": "A cheerful young sailor with a wide grin stretching his rubbery arm across a huge ocean wave toward a ship, original character design. Bright adventure anime illustration, summer light, vivid blues. Centered composition, full figure visible with space around it, wordless image. Playful."
+  },
+  {
+   "signature": "Portais Arcanos",
+   "rarity": 11,
+   "file": "s-portais-arcanos.webp",
+   "prompt": "A sorcerer in a deep blue coat opening a circular portal of golden sparks above a folding city, original character design. Fantasy anime key visual, gold and indigo palette, ornate magic circles. Centered composition, full figure visible with space around it, wordless image. Ethereal."
+  },
+  {
+   "signature": "Olho Espiral Carmesim",
+   "rarity": 12,
+   "file": "s-olho-espiral-carmesim.webp",
+   "prompt": "A swordsman with a glowing crimson spiral iris as black feathers scatter around him, original character design. Dark anime illustration, ink wash shadows, single crimson accent. Centered composition, full figure visible with space around it, wordless image. Melancholic."
+  },
+  {
+   "signature": "Onda Espiritual Concentrada",
+   "rarity": 13,
+   "file": "s-onda-espiritual-concentrada.webp",
+   "prompt": "A martial artist firing a massive blue energy beam from cupped hands across a rocky wasteland, original character design. Cinematic shonen anime key visual, volumetric blue light, flying debris. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "signature": "Despertar Dourado Final",
+   "rarity": 14,
+   "file": "s-despertar-dourado-final.webp",
+   "prompt": "A fighter screaming as his hair turns spiky and golden inside a crackling aura, rocks levitating, original character design. Epic shonen anime key visual, golden light against a dark stormy sky. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "signature": "Rei dos Kaiju Atômico",
+   "rarity": 15,
+   "file": "s-rei-dos-kaiju-atomico.webp",
+   "prompt": "A colossal reptilian sea monster with glowing blue dorsal spines rising from the harbor at night beside a lit city, original character design. Cinematic anime film still, rain and mist, cold blue light. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "signature": "Titã Colossal das Muralhas",
+   "rarity": 16,
+   "file": "s-tita-colossal-das-muralhas.webp",
+   "prompt": "An enormous giant wreathed in steam peering over a medieval stone wall at tiny soldiers, original character design. Dark fantasy anime key visual, smoke and embers, muted earthy palette. Centered composition, full figure visible with space around it, wordless image. Gritty."
+  },
+  {
+   "signature": "Mestre dos Quatro Elementos",
+   "rarity": 17,
+   "file": "s-mestre-dos-quatro-elementos.webp",
+   "prompt": "A young monk in flowing robes floating inside a sphere of water, fire, earth and air, eyes glowing, original character design. Epic anime film still, soft gold light, sweeping wind. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "signature": "Domínio Absoluto",
+   "rarity": 18,
+   "file": "s-dominio-absoluto.webp",
+   "prompt": "A sorcerer with closed eyes standing inside an endless void domain of stars and floating hands, original character design. Surreal anime key visual, deep indigo and white, symmetrical composition. Centered composition, full figure visible with space around it, wordless image. Ethereal."
+  },
+  {
+   "signature": "Joia do Tempo Quebrado",
+   "rarity": 19,
+   "file": "s-joia-do-tempo-quebrado.webp",
+   "prompt": "A cracked green gem floating above an open hand, each shard reflecting a different moment in time, original character design. Surreal anime illustration, glowing shards, dark background. Centered composition, full figure visible with space around it, wordless image. Ethereal."
+  },
+  {
+   "signature": "Devorador de Mundos",
+   "rarity": 20,
+   "file": "s-devorador-de-mundos.webp",
+   "prompt": "A giant cosmic being in ornate armor holding a planet like a fruit, galaxies behind him, original character design. Epic anime movie key visual, cosmic scale, painterly nebula sky. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "signature": "Estalo das Seis Gemas",
+   "rarity": 21,
+   "file": "s-estalo-das-seis-gemas.webp",
+   "prompt": "An armored hand with six glowing jewels snapping its fingers as half of the stars turn to dust, original character design. Epic anime movie key visual, dramatic chiaroscuro, gold and violet palette. Centered composition, full figure visible with space around it, wordless image. Epic."
+  },
+  {
+   "signature": "Big Bang de Bolso",
+   "rarity": 22,
+   "file": "s-big-bang-de-bolso.webp",
+   "prompt": "A tiny universe bursting into existence in the palm of an open hand, galaxies spiraling outward, original character design. Epic anime movie key visual, cosmic light, awe-inspiring scale. Centered composition, full figure visible with space around it, wordless image. Ethereal."
+  },
+  {
+   "signature": "O Apagador da Existência",
+   "rarity": 23,
+   "file": "s-o-apagador-da-existencia.webp",
+   "prompt": "A faceless figure erasing reality like a pencil eraser, a white void spreading across a city, original character design. Surreal anime illustration, sketchy unfinished line art bleeding into the void. Centered composition, full figure visible with space around it, wordless image. Melancholic."
+  },
+  {
+   "signature": "O Autor",
+   "rarity": 24,
+   "file": "s-o-autor.webp",
+   "prompt": "A giant hand with a fountain pen writing the universe on an endless page, anime characters climbing out of the ink, original character design. Surreal anime illustration, ink and watercolor, gold leaf details. Centered composition, full figure visible with space around it, wordless image. Ethereal."
+  }
+ ]
+}
