@@ -111,12 +111,28 @@ const SAMPLE_NAMES = ['click', 'open', 'close', 'whoosh', 'swoosh', 'thud', 'tea
 const samples = new Map();
 let lastTear = 0;
 
+// alguns sons do ElevenLabs vieram muito baixos (o thud com pico em -36 dB): sobe o pico até -6 dB, sem nunca abaixar
+function normalize(buf) {
+  let peak = 0;
+  for (let c = 0; c < buf.numberOfChannels; c++) {
+    const d = buf.getChannelData(c);
+    for (let i = 0; i < d.length; i++) peak = Math.max(peak, Math.abs(d[i]));
+  }
+  const gain = peak > 0 ? Math.min(40, 0.5 / peak) : 1;
+  if (gain > 1.05)
+    for (let c = 0; c < buf.numberOfChannels; c++) {
+      const d = buf.getChannelData(c);
+      for (let i = 0; i < d.length; i++) d[i] *= gain;
+    }
+  return buf;
+}
+
 function loadSamples() {
   for (const name of SAMPLE_NAMES) {
     fetch(`sfx/${name}.mp3`)
       .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
       .then((b) => ctx.decodeAudioData(b))
-      .then((buf) => samples.set(name, buf))
+      .then((buf) => samples.set(name, normalize(buf)))
       .catch(() => {});
   }
 }
