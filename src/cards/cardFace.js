@@ -17,10 +17,10 @@ export function artRectUV(card) {
   return [r.x / CARD_W, 1 - (r.y + r.h) / CARD_H, (r.x + r.w) / CARD_W, 1 - r.y / CARD_H];
 }
 
-function fitText(ctx, text, maxW, size, font) {
+function fitText(ctx, text, maxW, size, font, weight = '') {
   let s = size;
   do {
-    ctx.font = `${s}px ${font}`;
+    ctx.font = `${weight} ${s}px ${font}`;
     if (ctx.measureText(text).width <= maxW) break;
     s -= 1;
   } while (s > 10);
@@ -116,8 +116,8 @@ export function drawCardFace(ctx, card, variant) {
   glass(26, 24, W - 52, 52, 14, 0.55);
   ctx.fillStyle = '#ffffff';
   ctx.textBaseline = 'middle';
-  const nameSize = fitText(ctx, card.name, W - 140, 30, 'Bungee, Impact, sans-serif');
-  ctx.font = `${nameSize}px Bungee, Impact, sans-serif`;
+  const nameSize = fitText(ctx, card.name, W - 140, 34, '"Cormorant Garamond", Georgia, serif', '700');
+  ctx.font = `700 ${nameSize}px "Cormorant Garamond", Georgia, serif`;
   ctx.shadowColor = 'rgba(0,0,0,0.6)';
   ctx.shadowBlur = 6;
   ctx.fillText(card.name, 42, 51);
@@ -145,7 +145,7 @@ export function drawCardFace(ctx, card, variant) {
   ctx.fillStyle = R.color === '#000000' ? '#ffffff' : R.color;
   ctx.fill();
   ctx.restore();
-  ctx.font = '19px Bungee, Impact, sans-serif';
+  ctx.font = '700 19px "Cormorant Garamond", Georgia, serif';
   ctx.fillStyle = card.rarity === 24 ? '#ffffff' : mix(R.color, '#ffffff', 0.35);
   ctx.fillText(R.name.toUpperCase(), 48, ry + 21);
   // gemas
@@ -154,7 +154,7 @@ export function drawCardFace(ctx, card, variant) {
   for (let i = 0; i < gems; i++) diamondShape(ctx, W - 50 - i * 20, ry + 20, 7);
   if (variant > 0) {
     const v = VARIANTS[variant];
-    ctx.font = '15px Bungee, Impact, sans-serif';
+    ctx.font = '700 15px "Cormorant Garamond", Georgia, serif';
     const tw = ctx.measureText(v.short).width + 20;
     const vx = W - 60 - gems * 20 - tw;
     ctx.save();
@@ -170,13 +170,13 @@ export function drawCardFace(ctx, card, variant) {
   const dy = ry + 50;
   glass(26, dy, W - 52, 130, 12, 0.6);
   ctx.fillStyle = 'rgba(255,255,255,0.92)';
-  ctx.font = 'italic 21px Inter, system-ui, sans-serif';
+  ctx.font = 'italic 21px "Work Sans", system-ui, sans-serif';
   const lines = wrap(ctx, card.desc, W - 84).slice(0, 2);
   lines.forEach((l, i) => ctx.fillText(l, 42, dy + 26 + i * 27));
-  ctx.font = '600 16px Inter, system-ui, sans-serif';
+  ctx.font = '600 16px "Work Sans", system-ui, sans-serif';
   ctx.fillStyle = mix(el.colors[0], '#ffffff', 0.4);
   ctx.fillText(`✦ ${el.abilityName}`, 42, dy + 88);
-  ctx.font = '15px Inter, system-ui, sans-serif';
+  ctx.font = '15px "Work Sans", system-ui, sans-serif';
   ctx.fillStyle = 'rgba(255,255,255,0.65)';
   ctx.fillText(el.abilityDesc, 42, dy + 110);
 
@@ -188,10 +188,10 @@ export function drawCardFace(ctx, card, variant) {
   stats.forEach(([label, val, col], i) => {
     const x = 26 + i * (pw + 10);
     glass(x, sy, pw, 44, 22, 0.65);
-    ctx.font = '14px Bungee, Impact, sans-serif';
+    ctx.font = '700 14px "Cormorant Garamond", Georgia, serif';
     ctx.fillStyle = col;
     ctx.fillText(label, x + 16, sy + 23);
-    ctx.font = '22px Bungee, Impact, sans-serif';
+    ctx.font = '700 22px "Cormorant Garamond", Georgia, serif';
     ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'right';
     ctx.fillText(String(val), x + pw - 16, sy + 23);
@@ -200,7 +200,7 @@ export function drawCardFace(ctx, card, variant) {
 
   // rodapé
   if (!full) {
-    ctx.font = '13px Inter, system-ui, sans-serif';
+    ctx.font = '13px "Work Sans", system-ui, sans-serif';
     ctx.fillStyle = 'rgba(255,255,255,0.45)';
     ctx.fillText(`#${String(card.num).padStart(4, '0')}  ·  ${el.name}`, 30, 680);
     ctx.textAlign = 'right';
@@ -305,7 +305,7 @@ export function cardBackCanvas() {
   ctx.arc(0, 0, 100, 0, Math.PI * 2);
   ctx.fill();
   drawGlyph(ctx, 'bolt', 0, 0, 150, '#ffc94d');
-  ctx.font = '46px Bungee, Impact, sans-serif';
+  ctx.font = '700 46px "Cormorant Garamond", Georgia, serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText('SUPER', 0, -190);

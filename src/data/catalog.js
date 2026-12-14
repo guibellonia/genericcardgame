@@ -7,10 +7,10 @@ const COUNTS = (r) => (r <= 4 ? 64 : r <= 12 ? 44 : r <= 17 ? 32 : r <= 20 ? 24 
 
 const STYLES = (r) =>
   r <= 2 ? ['pixel', 'scribble', 'pixel', 'comic', 'scribble']
-  : r <= 7 ? ['comic', 'pixel', 'scribble', 'paint', 'neon']
-  : r <= 12 ? ['comic', 'paint', 'neon', 'pixel', 'paint']
-  : r <= 17 ? ['neon', 'paint', 'cosmic', 'comic']
-  : ['cosmic', 'neon', 'paint', 'cosmic'];
+  : r <= 7 ? ['comic', 'pixel', 'scribble', 'paint', 'paint']
+  : r <= 12 ? ['comic', 'paint', 'paint', 'pixel', 'paint']
+  : r <= 17 ? ['paint', 'paint', 'cosmic', 'comic']
+  : ['cosmic', 'paint', 'paint', 'cosmic'];
 
 function poolFor(r, rnd) {
   const x = rnd();

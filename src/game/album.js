@@ -34,10 +34,10 @@ function coverTexture() {
   x.arc(256, 300, 90, 0, Math.PI * 2);
   x.fill();
   drawGlyph(x, 'bolt', 256, 300, 130, '#2a1d5e');
-  x.font = '58px Bungee, Impact';
+  x.font = '700 58px "Cormorant Garamond", Georgia, serif';
   x.textAlign = 'center';
   x.fillText('ÁLBUM', 256, 500);
-  x.font = '22px Bungee, Impact';
+  x.font = '700 22px "Cormorant Garamond", Georgia, serif';
   x.fillText('SUPERPACK', 256, 548);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;

@@ -33,9 +33,9 @@ function lockscreen(theme) {
   const d = new Date();
   x.fillStyle = '#fff';
   x.textAlign = 'center';
-  x.font = '600 96px Inter, system-ui';
+  x.font = '600 96px "Work Sans", system-ui';
   x.fillText(`${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`, 195, 250);
-  x.font = '22px Inter, system-ui';
+  x.font = '22px "Work Sans", system-ui';
   x.globalAlpha = 0.75;
   x.fillText('toque para abrir', 195, 300);
   x.globalAlpha = 1;
@@ -45,11 +45,11 @@ function lockscreen(theme) {
   x.roundRect(30, 380, 330, 90, 22);
   x.fill();
   x.fillStyle = '#ffd23d';
-  x.font = '18px Bungee, Impact';
+  x.font = '700 18px "Cormorant Garamond", Georgia, serif';
   x.textAlign = 'left';
   x.fillText('SUPERPACK', 54, 418);
   x.fillStyle = '#fff';
-  x.font = '18px Inter, system-ui';
+  x.font = '18px "Work Sans", system-ui';
   x.fillText(state.freePack ? 'Seu pacote grátis chegou!' : 'Novos pacotes na loja ✦', 54, 448);
   return c;
 }

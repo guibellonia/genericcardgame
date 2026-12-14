@@ -1,5 +1,6 @@
 // Arte procedural das cartas. Cada carta tem uma seed: pose, cores, composição e estilo únicos.
-// Estilos: pixel, scribble (rabisco), comic, neon, paint, cosmic, ai (imagem gerada).
+// Estilos: pixel, scribble (rabisco), comic, paint, cosmic, ai (imagem gerada).
+// 'neon' saiu do jogo; cartas antigas salvas com ele são desenhadas em 'paint'.
 import { ELEMENTS } from '../data/elements.js';
 import { RARITIES } from '../data/rarities.js';
 import { rngFrom, range, pick, irange } from '../core/rng.js';
@@ -390,7 +391,7 @@ function styleComic(ctx, w, h, card, p) {
   ctx.save();
   ctx.translate(w * (p.flip ? 0.7 : 0.28), h * 0.82);
   ctx.rotate(range(p.r, -0.25, 0.15));
-  ctx.font = `${Math.round(h * 0.11)}px Bungee, Impact, sans-serif`;
+  ctx.font = `700 ${Math.round(h * 0.11)}px "Cormorant Garamond", Georgia, serif`;
   ctx.textAlign = 'center';
   ctx.lineJoin = 'round';
   ctx.lineWidth = h * 0.025;
@@ -563,66 +564,6 @@ function styleScribble(ctx, w, h, card, p) {
   ctx.restore();
 }
 
-function styleNeon(ctx, w, h, card, p) {
-  const g = ctx.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, '#05020f');
-  g.addColorStop(0.62, shade(p.c1, -0.75));
-  g.addColorStop(1, '#05020f');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, w, h);
-  // sol listrado
-  const sx = w * (p.flip ? 0.3 : 0.7), sy = h * 0.45, sr = h * 0.22;
-  const sg = ctx.createLinearGradient(0, sy - sr, 0, sy + sr);
-  sg.addColorStop(0, p.c2);
-  sg.addColorStop(1, p.c1);
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(sx, sy, sr, 0, Math.PI * 2);
-  ctx.clip();
-  ctx.fillStyle = sg;
-  ctx.fillRect(sx - sr, sy - sr, sr * 2, sr * 2);
-  ctx.fillStyle = '#05020f';
-  for (let i = 0; i < 6; i++) ctx.fillRect(sx - sr, sy + i * sr * 0.17, sr * 2, sr * 0.04 + i * sr * 0.012);
-  ctx.restore();
-  // grid
-  ctx.save();
-  ctx.strokeStyle = p.c2;
-  ctx.shadowColor = p.c2;
-  ctx.shadowBlur = h * 0.02;
-  ctx.lineWidth = Math.max(1, h * 0.004);
-  const hz = h * 0.66;
-  for (let i = -12; i <= 12; i++) {
-    ctx.beginPath();
-    ctx.moveTo(w / 2 + i * w * 0.02, hz);
-    ctx.lineTo(w / 2 + i * w * 0.2, h);
-    ctx.stroke();
-  }
-  for (let k = 0; k < 8; k++) {
-    const y = hz + Math.pow(k / 8, 2) * (h - hz);
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(w, y);
-    ctx.stroke();
-  }
-  ctx.restore();
-  // herói neon
-  const s = h * p.heroScale;
-  ctx.save();
-  const j = drawHero(ctx, w * p.heroX, h * 0.55, s, p.pose, { body: '#07040f', outline: p.c1, outlineW: 0.02, cape: p.cape, capeColor: shade(p.capeColor, -0.6), glowColor: p.c1, glow: h * 0.05 });
-  ctx.restore();
-  ctx.save();
-  ctx.shadowColor = p.c2;
-  ctx.shadowBlur = h * 0.05;
-  glyphPath(ctx, p.el.glyph, j.focus[0], j.focus[1], h * 0.16);
-  ctx.strokeStyle = '#ffffff';
-  ctx.lineWidth = h * 0.012;
-  ctx.stroke();
-  ctx.strokeStyle = p.c2;
-  ctx.lineWidth = h * 0.006;
-  ctx.stroke();
-  ctx.restore();
-}
-
 function stylePaint(ctx, w, h, card, p) {
   const g = ctx.createLinearGradient(0, 0, w, h);
   g.addColorStop(0, shade(p.c1, -0.2));
@@ -741,7 +682,7 @@ function styleAI(ctx, w, h, card, p) {
   ctx.imageSmoothingEnabled = true;
 }
 
-const STYLE_FNS = { comic: styleComic, pixel: stylePixel, scribble: styleScribble, neon: styleNeon, paint: stylePaint, cosmic: styleCosmic, ai: styleAI };
+const STYLE_FNS = { comic: styleComic, pixel: stylePixel, scribble: styleScribble, neon: stylePaint, paint: stylePaint, cosmic: styleCosmic, ai: styleAI };
 
 export function drawArt(ctx, x, y, w, h, card) {
   const p = sceneParams(card);

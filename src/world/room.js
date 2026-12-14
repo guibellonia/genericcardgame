@@ -675,7 +675,7 @@ function themedProp(theme, room) {
       c.width = 512;
       c.height = 160;
       const x = c.getContext('2d');
-      x.font = '96px Bungee, Impact';
+      x.font = '700 96px "Cormorant Garamond", Georgia, serif';
       x.textAlign = 'center';
       x.textBaseline = 'middle';
       x.shadowColor = '#ff2d8a';

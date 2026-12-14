@@ -294,7 +294,7 @@ export function posterTexture(theme, idx) {
   ctx.arc(128, 150, 60 + r() * 20, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = shade(theme.accent, -0.5);
-  ctx.font = '34px Bungee, Impact';
+  ctx.font = '700 34px "Cormorant Garamond", Georgia, serif';
   ctx.textAlign = 'center';
   ctx.fillText(['POWER', 'HERO', 'ZAP!', 'COSMOS', 'HYPE'][idx % 5], 128, 300);
   ctx.strokeStyle = '#fff';

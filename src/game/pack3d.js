@@ -56,7 +56,7 @@ function packCanvas(pack) {
   x.stroke();
   // título
   x.textAlign = 'center';
-  x.font = '86px Bungee, Impact';
+  x.font = '700 86px "Cormorant Garamond", Georgia, serif';
   x.lineJoin = 'round';
   x.lineWidth = 14;
   x.strokeStyle = '#1b1440';
@@ -66,10 +66,10 @@ function packCanvas(pack) {
   x.strokeText('PACK', W / 2, H * 0.78);
   x.fillStyle = '#ffd23d';
   x.fillText('PACK', W / 2, H * 0.78);
-  x.font = '30px Bungee, Impact';
+  x.font = '700 30px "Cormorant Garamond", Georgia, serif';
   x.fillStyle = '#fff';
   x.fillText(pack.name.toUpperCase(), W / 2, H * 0.86);
-  x.font = '600 24px Inter, system-ui';
+  x.font = '600 24px "Work Sans", system-ui';
   x.fillText(`${pack.cards} CARTAS DE SUPER PODERES`, W / 2, H * 0.91);
   // serrilhado das pontas
   const seal = (y0, y1) => {

@@ -11,10 +11,10 @@
     "server": "node server/server.js"
   },
   "dependencies": {
-    "@fontsource/bungee": "^5.3.1",
-    "@fontsource/inter": "^5.3.2",
+    "@fontsource/cormorant-garamond": "^5.3.1",
     "@fontsource/permanent-marker": "^5.3.1",
     "@fontsource/press-start-2p": "^5.3.1",
+    "@fontsource/work-sans": "^5.3.1",
     "@pmndrs/assets": "^1.7.0",
     "gsap": "^3.15.1",
     "postprocessing": "^6.39.6",

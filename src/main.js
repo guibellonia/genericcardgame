@@ -1,11 +1,14 @@
 import './style.css';
 // só os subconjuntos latinos (português) das fontes
-import '@fontsource/bungee/latin-400.css';
-import '@fontsource/bungee/latin-ext-400.css';
-import '@fontsource/inter/latin-400.css';
-import '@fontsource/inter/latin-ext-400.css';
-import '@fontsource/inter/latin-600.css';
-import '@fontsource/inter/latin-400-italic.css';
+import '@fontsource/work-sans/latin-400.css';
+import '@fontsource/work-sans/latin-ext-400.css';
+import '@fontsource/work-sans/latin-500.css';
+import '@fontsource/work-sans/latin-600.css';
+import '@fontsource/work-sans/latin-400-italic.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-700.css';
+import '@fontsource/cormorant-garamond/latin-ext-700.css';
 import '@fontsource/permanent-marker/latin-400.css';
 import * as THREE from 'three';
 import gsap from 'gsap';
@@ -138,8 +141,9 @@ window.addEventListener('keydown', (e) => {
 async function boot() {
   progress(0.05, 'carregando fontes…');
   await Promise.all([
-    document.fonts.load('40px Bungee'), document.fonts.load('20px Inter'), document.fonts.load('600 20px Inter'),
-    document.fonts.load('italic 20px Inter'), document.fonts.load('20px "Permanent Marker"'),
+    document.fonts.load('700 40px "Cormorant Garamond"'), document.fonts.load('600 40px "Cormorant Garamond"'),
+    document.fonts.load('20px "Work Sans"'), document.fonts.load('600 20px "Work Sans"'),
+    document.fonts.load('italic 20px "Work Sans"'), document.fonts.load('20px "Permanent Marker"'),
   ]).catch(() => {});
   progress(0.2, 'carregando artes…');
   // artes extras: public/art/manifest.json  { "c0001": "art/x.webp", "Nome da Carta": "art/y.webp", "poder:Voo": "art/p-voo.webp" }
