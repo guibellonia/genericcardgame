@@ -9,6 +9,7 @@ import { battleStats } from '../data/catalog.js';
 import { state, save, checkAchievements } from '../core/state.js';
 import { sfx } from '../core/audio.js';
 import { h, $, toast, fmt, hint } from '../ui/dom.js';
+import { useHiRes, inspectControls } from '../cards/inspect.js';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -195,7 +196,7 @@ export class Displays {
       h('div', { class: 'ins-stats' }, h('span', {}, `ATK ${st.atk}`), h('span', {}, `HP ${st.hp}`), h('span', {}, `VEL ${st.spd}`)),
       h('p', { class: 'muted' }, `${el.name} · ${el.abilityName}: ${el.abilityDesc}`),
       h('p', { class: 'muted' }, `Valor estimado: ${fmt(cardValue(card.rarity, variant))}`),
-      h('small', { class: 'muted' }, 'Arraste para girar a carta'),
+      h('small', { class: 'muted' }, 'Arraste para girar · roda do mouse aproxima · duplo clique centraliza'),
       h('div', { class: 'row' },
         h('button', { class: 'ghost', onclick: () => done(true) }, 'Retirar'),
         h('button', { class: 'big-btn sm', onclick: () => done(false) }, 'Fechar'),
@@ -203,25 +204,9 @@ export class Displays {
     );
     $('#overlay-layer').append(panel);
     gsap.fromTo(panel, { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.5, ease: 'power3.out' });
-    // girar com arraste
-    let drag = null;
-    const rot = { x: 0, y: 0 };
-    g.interaction.dragHandlers = {
-      down: (e) => (drag = { x: e.clientX, y: e.clientY, rx: rot.x, ry: rot.y }),
-      move: (e) => {
-        if (!drag) {
-          // leve inclinação seguindo o mouse
-          const mx = (e.clientX / innerWidth - 0.5), my = (e.clientY / innerHeight - 0.5);
-          gsap.to(c3.group.rotation, { x: rot.x + my * 0.35, y: rot.y + mx * 0.5, duration: 0.6, ease: 'power2.out', overwrite: 'auto' });
-          return;
-        }
-        rot.y = drag.ry + (e.clientX - drag.x) / 150;
-        rot.x = drag.rx + (e.clientY - drag.y) / 220;
-        rot.x = Math.max(-0.8, Math.min(0.8, rot.x));
-        gsap.to(c3.group.rotation, { x: rot.x, y: rot.y, duration: 0.25, ease: 'power2.out', overwrite: 'auto' });
-      },
-      up: () => (drag = null),
-    };
+    // de perto: textura 2x, roda aproxima, arrastar gira (dá para ver o verso)
+    const restoreTex = useHiRes(c3);
+    const stopControls = inspectControls(g, c3, { x: -0.045, y: 0, z: -0.2 });
     const onKey = (e) => e.key === 'Escape' && done(false);
     window.addEventListener('keydown', onKey);
     let closed = false;
@@ -229,6 +214,8 @@ export class Displays {
       if (closed) return;
       closed = true;
       window.removeEventListener('keydown', onKey);
+      stopControls();
+      restoreTex();
       g.interaction.dragHandlers = null;
       gsap.to(panel, { opacity: 0, x: 20, duration: 0.3, ease: 'power2.in', onComplete: () => panel.remove() });
       g.rig.setInfluence(1, 0.8);

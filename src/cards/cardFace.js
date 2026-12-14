@@ -250,6 +250,17 @@ export function cardCanvas(card, variant) {
   return c;
 }
 
+// Versão em alta resolução (2x) para a inspeção de perto. Não entra no cache.
+export function cardCanvasHiRes(card, variant, scale = 2) {
+  const c = document.createElement('canvas');
+  c.width = CARD_W * scale;
+  c.height = CARD_H * scale;
+  const ctx = c.getContext('2d');
+  ctx.scale(scale, scale);
+  drawCardFace(ctx, card, variant);
+  return c;
+}
+
 export function thumbCanvas(card, variant, width = 200) {
   const src = cardCanvas(card, variant);
   const c = document.createElement('canvas');

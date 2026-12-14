@@ -14,6 +14,8 @@ import { bus } from '../core/events.js';
 import { createRays, createShockwave, hypeText, flash, letterbox, chip } from '../fx/hype.js';
 import { h, $, hint, fmt, toast } from '../ui/dom.js';
 import { icon3d } from '../ui/icons3d.js';
+import { useHiRes, inspectControls } from '../cards/inspect.js';
+import { lineIcon } from '../ui/lineIcons.js';
 
 // Faixa (em metros, a partir da linha pontilhada) por onde o rasgo pode passar seguindo o mouse.
 const TEAR_UP = 0.012, TEAR_DOWN = 0.018;
@@ -641,7 +643,7 @@ export class PackOpening {
     g.interaction.onEmptyClick = null;
     g.interaction.defaultCursor = 'default';
     g.interaction.setHover(null);
-    hint('Clique numa carta para expor na mesa ou na estante');
+    hint('Clique numa carta para ver de perto ou expor');
     const n = this.cards.length;
     this.cards.forEach((c, i) => {
       const t = n === 1 ? 0 : i / (n - 1) - 0.5;
@@ -651,7 +653,7 @@ export class PackOpening {
       gsap.to(grp.scale, { x: 0.62, y: 0.62, z: 0.62, duration: 0.8, ease: 'power3.inOut', delay: i * 0.04 });
       gsap.to(grp.rotation, { z: -t * 0.25, duration: 0.8, ease: 'power3.inOut', delay: i * 0.04 });
       c.item = g.interaction.add(grp, {
-        label: 'expor',
+        label: 'carta',
         onHover: (on) => {
           c.c3.hover = on ? 1 : 0;
           gsap.to(grp.position, { y: 0.006 - Math.abs(t) * 0.02 + (on ? 0.02 : 0), duration: 0.3, ease: 'power2.out' });
@@ -674,6 +676,7 @@ export class PackOpening {
   }
 
   exposeMenu(c, e) {
+    if (this.phase !== 'summary') return;
     document.querySelector('.expose-menu')?.remove();
     const key = keyOf(c.card.id, c.variant);
     const close = () => menu.remove();
@@ -686,12 +689,53 @@ export class PackOpening {
     };
     const menu = h('div', { class: 'expose-menu', style: { left: e.clientX + 'px', top: e.clientY + 'px' } },
       h('b', {}, c.card.name),
+      h('button', { onclick: () => { close(); this.inspectCard(c); } }, lineIcon('zoom', 18), 'Ver de perto'),
       h('button', { onclick: () => go('desk') }, icon3d('stand', 20, 'i3d inl'), 'Expor na mesa'),
       h('button', { onclick: () => go('shelf') }, icon3d('shelf', 20, 'i3d inl'), 'Expor na estante'),
       h('button', { class: 'ghost', onclick: close }, 'Cancelar'),
     );
     document.body.append(menu);
     gsap.fromTo(menu, { opacity: 0, scale: 0.9, y: 8 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: 'back.out(2)' });
+  }
+
+  // Ver uma carta revelada de perto e depois devolvê-la ao leque.
+  async inspectCard(c) {
+    if (this.phase !== 'summary') return;
+    const g = this.game, grp = c.c3.group;
+    this.phase = 'inspecting';
+    hint('');
+    const back = { p: grp.position.clone(), r: grp.rotation.clone(), s: grp.scale.x };
+    if (this.panel) gsap.to(this.panel, { opacity: 0, y: 20, duration: 0.3 });
+    c.c3.hover = 0;
+    sfx.whoosh(0.15, 0.5);
+    gsap.to(grp.scale, { x: 1, y: 1, z: 1, duration: 0.7, ease: 'power3.inOut' });
+    gsap.to(grp.rotation, { x: 0, y: 0, z: 0, duration: 0.7, ease: 'power3.inOut' });
+    await gsap.to(grp.position, { x: 0, y: 0, z: -0.2, duration: 0.7, ease: 'power3.inOut' });
+    const restoreTex = useHiRes(c.c3);
+    const stop = inspectControls(g, c.c3, { x: 0, y: 0, z: -0.2 });
+    const bar = h('div', { class: 'summary-panel' },
+      h('p', { class: 'muted', style: { margin: '0 0 10px' } }, 'Arraste para girar · roda do mouse aproxima · duplo clique centraliza'),
+      h('button', { class: 'big-btn', onclick: () => close() }, 'Voltar'),
+    );
+    $('#overlay-layer').append(bar);
+    gsap.fromTo(bar, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' });
+    const onKey = (e) => e.key === 'Escape' && close();
+    addEventListener('keydown', onKey);
+    let closed = false;
+    const close = async () => {
+      if (closed) return;
+      closed = true;
+      removeEventListener('keydown', onKey);
+      stop();
+      restoreTex();
+      gsap.to(bar, { opacity: 0, y: 20, duration: 0.25, onComplete: () => bar.remove() });
+      gsap.to(grp.scale, { x: back.s, y: back.s, z: back.s, duration: 0.6, ease: 'power3.inOut' });
+      gsap.to(grp.rotation, { x: back.r.x, y: back.r.y, z: back.r.z, duration: 0.6, ease: 'power3.inOut', overwrite: 'auto' });
+      await gsap.to(grp.position, { x: back.p.x, y: back.p.y, z: back.p.z, duration: 0.6, ease: 'power3.inOut', overwrite: 'auto' });
+      if (this.panel) gsap.to(this.panel, { opacity: 1, y: 0, duration: 0.3 });
+      this.phase = 'summary';
+      hint('Clique numa carta para ver de perto ou expor');
+    };
   }
 
   async storeAll() {

@@ -9,6 +9,7 @@ const PATHS = {
   turn: '<path d="M19.5 12A7.5 7.5 0 117 6.4"/><path d="M7 2.5v4h4"/>',
   tear: '<path d="M3 12h18"/><path d="M6 9l-3 3 3 3M18 9l3 3-3 3"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  zoom: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/>',
   dot: '<circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/>',
 };
 

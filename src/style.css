@@ -91,6 +91,7 @@ body:not([data-mode="idle"]) .turn-btn { opacity: 0; pointer-events: none; trans
 .on-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--good); margin-right: 6px; vertical-align: 0; }
 .icon-btn .ico-mute, .icon-btn.off .ico-sound { display: none; }
 .icon-btn.off .ico-mute { display: block; }
+.expose-menu .li, .ghost .li { margin-right: 6px; vertical-align: -4px; }
 .ico { width: 18px; height: 18px; display: block; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- avisos ---------- */

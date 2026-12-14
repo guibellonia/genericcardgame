@@ -13,6 +13,8 @@ import { sfx } from '../core/audio.js';
 import { h, $, openModal, fmt, toast } from '../ui/dom.js';
 import { icon3d } from '../ui/icons3d.js';
 import { lineIcon } from '../ui/lineIcons.js';
+import { Card3D } from '../cards/card3d.js';
+import { useHiRes, inspectControls } from '../cards/inspect.js';
 
 const PER_PAGE = 12;
 
@@ -210,6 +212,48 @@ export class Album {
     );
   }
 
+  // Carta 3D na frente da câmera, em alta resolução, com zoom e giro. O álbum fica escondido e volta depois.
+  async inspect3d(card, variant) {
+    const g = this.game;
+    if (this.inspecting) return;
+    this.inspecting = true;
+    const wraps = [...document.querySelectorAll('#overlay-layer .modal-wrap')];
+    wraps.forEach((w) => (w.style.visibility = 'hidden'));
+    const c3 = new Card3D(card, variant);
+    g.packs.hand.add(c3.group);
+    c3.group.position.set(0, -0.16, -0.2);
+    c3.group.rotation.set(-0.5, 0, 0);
+    sfx.whoosh(0.15, 0.5);
+    gsap.to(c3.group.rotation, { x: 0, duration: 0.6, ease: 'power3.out' });
+    await gsap.to(c3.group.position, { y: 0, duration: 0.6, ease: 'power3.out' });
+    const restoreTex = useHiRes(c3);
+    const stop = inspectControls(g, c3, { x: 0, y: 0, z: -0.2 });
+    const bar = h('div', { class: 'summary-panel' },
+      h('p', { class: 'muted', style: { margin: '0 0 10px' } }, 'Arraste para girar · roda do mouse aproxima · duplo clique centraliza'),
+      h('button', { class: 'big-btn', onclick: () => close() }, 'Voltar ao álbum'),
+    );
+    document.body.append(bar);
+    bar.style.zIndex = 330;
+    gsap.fromTo(bar, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' });
+    // Esc fecha só a inspeção (o álbum escuta Esc também, então paramos o evento aqui)
+    const onKey = (e) => { if (e.key === 'Escape') { e.stopImmediatePropagation(); close(); } };
+    addEventListener('keydown', onKey, true);
+    let closed = false;
+    const close = async () => {
+      if (closed) return;
+      closed = true;
+      removeEventListener('keydown', onKey, true);
+      stop();
+      restoreTex();
+      gsap.to(bar, { opacity: 0, y: 20, duration: 0.25, onComplete: () => bar.remove() });
+      gsap.to(c3.group.rotation, { x: -0.5, duration: 0.45, ease: 'power3.in', overwrite: 'auto' });
+      await gsap.to(c3.group.position, { y: -0.16, duration: 0.45, ease: 'power3.in', overwrite: 'auto' });
+      c3.dispose();
+      wraps.forEach((w) => (w.style.visibility = ''));
+      this.inspecting = false;
+    };
+  }
+
   detail(c) {
     sfx.click();
     let v = [4, 3, 2, 1, 0].find((x) => owned(c.id, x) > 0);
@@ -247,6 +291,7 @@ export class Album {
             h('button', { class: 'big-btn sm', onclick: () => this.expose(key, 'desk') }, icon3d('stand', 20, 'i3d inl'), 'Expor na mesa'),
             h('button', { class: 'big-btn sm', onclick: () => this.expose(key, 'shelf') }, icon3d('shelf', 20, 'i3d inl'), 'Expor na estante'),
             h('button', { class: 'ghost' + (inDeck ? ' on' : ''), onclick: () => { this.toggleDeck(key); draw(); } }, inDeck ? [lineIcon('check', 16), 'No deck'] : '+ Deck'),
+            h('button', { class: 'ghost', onclick: () => this.inspect3d(c, v) }, lineIcon('zoom', 16), 'Ver de perto'),
             h('button', { class: 'ghost', onclick: () => closeD() }, 'Voltar'),
           ),
         ),
