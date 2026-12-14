@@ -1,132 +1,132 @@
-index	file_label	node_id	prompt_set
-0	p-supervelocidade	Nc6yslPHgqam9lPfloBz	sim
-1	p-voo	1hZd8OLCbXIpLoqq4DNe	sim
-2	p-visao-de-raio-x	WE7FrpFhKaiq18xx0vAV	sim
-3	p-teletransporte	wauFXBa62KGq3ZdYFuyk	sim
-4	p-telecinese	CSdUIF5HgQugar1cqohj	sim
-5	p-pirocinese	7JKvDt8pAXi3b0ClVdWU	sim
-6	p-criocinese	m1ErzQOCNJbIVLJ5Z18t	sim
-7	p-eletrocinese	nNeZlpnzTGkea2mp1yat	sim
-8	p-respiracao-aquatica	Y1dPpMLEtLlYRWLtSPlW	sim
-9	p-elasticidade	q6KYSAPbDEYSbNlcPDGl	sim
-10	p-superaudicao	h8FuW4F0oto6srxTwW6G	sim
-11	p-fala-com-animais	EeMsZQ9uRPiXh8WzUrFB	sim
-12	p-fotossintese	3HorgSQlKikoOvY0VgeL	sim
-13	p-duplicacao	DDKE4GcyWGA0J9U52jWq	sim
-14	p-encolhimento	ij5QIgvl5VIkVjFPVx87	sim
-15	p-gigantismo	N2YSd3Qob0rVhj1ySCMv	sim
-16	p-fator-de-cura	2hl1GF74WWf0omc4gx5x	sim
-17	p-magnetismo	gyyrEYl5dqEvuX79yqSL	sim
-18	p-sorte-absurda	2NRb4WEXvtgO4fGLPQJw	sim
-19	p-pele-de-pedra	1zaF1J6vJQV6xoryGkUE	sim
-20	p-grito-sonico	wKsD0j96IJ0CnbshFxcn	sim
-21	p-sombra-viva	94NhsuIP7P1f7NTHqbFq	sim
-22	p-hackear-maquinas	9j6CCPwzmrLVY39oM23R	sim
-23	p-precognicao	IZAlqbufs2dcibuu7FZa	sim
-24	p-controle-do-vento	raxqFIaE1PUStc2ZT5FW	sim
-25	p-hidrocinese	lUlfw18jCukEcxcDQxMf	sim
-26	p-brilho-intenso	ZsTznUtgV9Jn4O0ANw02	sim
-27	p-pulo-gigante	LfaNBcHajOijeZQVbGQh	sim
-28	p-absorcao-de-energia	pimwTdCWiJKJdvdtDLQz	sim
-29	p-camuflagem	ZtJUkddjqPqftqMHOGRs	sim
-30	p-ecolocalizacao	HEHD5LeB2xokW73SDihI	sim
-31	p-memoria-perfeita	MS1q5oBR8rEjZgt3zeHr	sim
-32	p-pausa-de-um-segundo	qnmkh3BxChBD8cqDBkM0	sim
-33	p-estomago-de-aco	9XuqQlZjrOd2lnIsHqqw	sim
-34	p-atravessar-paredes	fKA0ZPaijB9Hg3RwjUSm	sim
-35	p-visao-noturna	FU57EddY6P1lfHrsoui1	sim
-36	p-controle-de-plantas	kuXBALl0vivYjTBr0vNv	sim
-37	p-ima-de-gatos	8hkgTkSoteS1R5YXV63j	sim
-38	p-superagilidade	FaXEI29I7R7Wrj1jiFEk	sim
-39	p-bolhas-indestrutiveis	e9MzDlrbTDKNJglEmg9R	sim
-40	p-origami-vivo	aVZEdadZmR1d7MSdkpgy	sim
-41	p-tinta-viva	bvRJ9xv5vzUBcoIPK1a3	sim
-42	p-sintonia-de-radio	R5ayHtrisNbEJNd61kGm	sim
-43	p-pele-espelhada	eJPlCSG8l9TL39nJLnMx	sim
-44	p-controle-de-areia	eoReR6UlBXWqOYAbmliy	sim
-45	p-faro-canino	01UqcKTvGs4kktYjgXRn	nao
-46	p-dobrar-metal	ExKHm0AJFDXRf40cH5za	nao
-47	p-maos-de-lava	VZa8wKTIANjjnKy6YaGE	nao
-48	p-halito-congelante	W58rkUNV5Jmep9Os6eqK	nao
-49	p-neblina-portatil	sE2Fq45GiIBMPqepdATq	nao
-50	p-choque-estatico	31af4AuqdAf7FPVanA4X	nao
-51	p-ilusao-optica	svIVQ9AFt7QRlXx6WPtH	nao
-52	p-relogio-interno	HMhAiL6UMmMVZsHt33ez	nao
-53	p-gravidade-leve	tXXiAUYo3lACNdW5R3AM	nao
-54	p-escudo-de-energia	0lhr6Nl1ilYWA6HsKseX	nao
-55	p-ondas-de-calor	EbKAPLfhVSchjZV0D95i	nao
-56	p-drone-companheiro	5jytIiNN7jri5wofVan3	nao
-57	p-furia-esmeralda	szGfqWToqZgXd7YYTTBO	nao
-58	p-anel-da-vontade	TbtoQrtOWdKe6kufJlxx	nao
-59	p-reino-quantico	AVQkE7Y46YEk0C5euhuS	nao
-60	p-armadura-de-reator	KnP8zqXjGV6l7HoZZSew	nao
-61	p-escudo-estelar	t0jsOyDhSG1LE7iaNA8y	nao
-62	p-regeneracao-sarcastica	n7k7CYbFHamDt5ffWL73	nao
-63	p-sabre-de-plasma	kUxQZT7GRcDzjKOy4Ayv	nao
-64	p-forca-mistica	ILIkJ3qr1tdKfDZZqtUZ	nao
-65	p-respiracao-do-sol	ecGrwqtY0x770FmJszg1	nao
-66	p-caderno-do-destino	Ya6HxF7U2DdNiGID9pu3	nao
-67	p-bola-de-chi	6Bs7KNNKwFINZOHKGZES	nao
-68	p-cogumelo-gigante	qMHtkNGBjUoiUu4Sz0c9	nao
-69	p-pistola-de-portais	GplI3PTqtPmZw82W5lQj	nao
-70	p-cinto-de-utilidades	9B8wUrVMoaiAqIaIAGrl	nao
-71	p-laco-da-verdade	YG6R1vupQm80MY6lE1Da	nao
-72	p-velocidade-azul	F2LoFNqnhZZh760wfyEM	nao
-73	p-tridente-das-mares	Q6L6VQd7WPuJ0wsHP2Vs	nao
-74	p-visao-laser	z4UdYufnZoNT7ku6S1A3	nao
-75	p-rainha-do-inverno	HQX5N5zCjyaB7yZYW2dT	nao
-76	p-formigamento-do-perigo	gH5nQbzjkxQhamF2KB81	nao
-77	p-mascara-do-caos	z8XaCr6GKQ5Ocv31jSjo	nao
-78	p-po-de-fada	b1eOJ4GiNpHBwZS1erd5	nao
-79	p-bolso-do-futuro	qswHnLBTcw0bGeLyjNmd	nao
-80	p-oito-portoes	9zjt8eecicjuS4I3x2tz	nao
-81	p-alquimia-equivalente	ziLXhERBMRdDuK456bAf	nao
-82	p-poder-herdado	b1hRy76AeHofq4eh6cli	nao
-83	p-espirito-de-combate	HgZafS4c3ZMC0mWB6X5V	nao
-84	p-cabine-do-tempo	5KqtUa0K9zw0EVRhU9Rm	nao
-85	p-carro-a-88-por-hora	24knazoR6uft4zWu4zAy	nao
-86	p-simbionte-faminto	UPxRLEeHKEGZCThMA6x8	nao
-87	p-motoqueiro-em-chamas	XZy4vlxUKQEkKNgRP50v	nao
-88	p-cancao-de-ninar	rOLh1woFyKjBmxuplas4	nao
-89	p-bochechas-eletricas	a2oKgHVzpLIRhReNFnWv	nao
-90	p-esfera-de-captura	exWfOSzwOXVvnPSSacZQ	nao
-91	p-cajado-do-mago-cinzento	tMCRhRntDRZ4h9ddZ4Mv	nao
-92	p-anel-da-invisibilidade	SI4bONbs4POfcnJLmIRM	nao
-93	p-asas-de-anjo-caido	C9MWZ6j1sgn1rs9kkhkt	nao
-94	p-martelo-cartoon	5EKDcloAczCUZzbNM1NM	nao
-95	p-vassoura-de-corrida	hITrjd2Ajzsb1AiCLVIe	nao
-96	p-transformacao-lunar	3zpLPADzlq48Kgr3KYDn	nao
-97	p-combo-infinito	wDviZgqHZJRBOrQ4PdkJ	nao
-98	p-mecha-gigante	bgKP39Slb1bFiWQRelWe	nao
-99	p-ninja-das-sombras	zmr3DSu92tdK4rXF72qR	nao
-100	p-buraco-negro-portatil	7fzDN31eVkX21O5TfKnc	nao
-101	p-supernova-interior	FNclcKI5MxmlA86K9Qao	nao
-102	p-tecelagem-da-realidade	1MjhopbRKgYQBpnGsZKK	nao
-103	p-onipresenca	Fu0Iv4HjxmAWZ0DYP26i	nao
-104	p-paradoxo-vivo	7bhw7ksqeTOTXvven8wr	nao
-105	p-multiversalidade	1wtoPtWyNJiib45V1Onx	nao
-106	p-coracao-de-estrela	E1NvczFDXT39cetfZEaZ	nao
-107	p-entropia-reversa	ZUEv2ivMXaivA9WIAV5j	nao
-108	p-nome-verdadeiro	K4XtpuIFWUWzo668AQme	nao
-109	p-vacuo-absoluto	GDZe0FPB19ELkzz5Opt7	nao
-110	p-fenix-eterna	d3hytJNbaRYMkmP8uIOs	nao
-111	p-leviata-abissal	yhFTQVtpJzjNps9DRowu	nao
-112	p-inverno-cosmico	Nocyii1jlVM0g5rxx2mI	nao
-113	p-relampago-primordial	LzQ4Hux0mlqBLXmlnwTz	nao
-114	p-mente-colmeia-galactica	dZL5mfq0MvrNaKw7cA1v	nao
-115	p-genese-verde	JRQIPNQg5bH2UHT5dDxy	nao
-116	p-singularidade-tecnologica	GTZxyVQvvbKTv0VdmxGv	nao
-117	p-ressonancia-planetaria	7nsZDG1o95YaRz8XsB40	nao
-118	p-cronofagia	52o0MRDTP6tENFlPIp3p	nao
-119	p-arquiteto-de-dimensoes	3HmpKv3c10AsRJCs0b2K	nao
-120	p-instinto-prateado	rYYiFVrbY8KnC7WpOfTD	nao
-121	p-infinito-entre-nos	RI0mLA98LXwer28GEBil	nao
-122	p-rei-das-sombras-erguidas	X06osimaYCpJUPvmDQu1	nao
-123	p-espada-que-corta-o-destino	jSouavD4Z8XIFpyoIB1v	nao
-124	p-tita-fundador	NLoZBs7m9qBPOZlvatQP	nao
-125	p-olhar-medusa-estelar	KJFZ7FffWx2g6Lb1Mtvh	nao
-126	p-guardiao-do-multiverso	E5NWakEOFrwgRBAgHSlv	nao
-127	p-ultimo-bit	DYxGMZ3XKtZqXXza2PRb	nao
-128	p-aurora-infinita	LdjTRZiYICHcqzmIFIhq	nao
-129	p-mare-do-fim-do-mundo	C6uKrcu9a2j3VFRHcPqX	nao
-pilot	p-cafe-infinito	FuGkaUKYuc7B9hg1hcMe	sim (ja gerado: public/art/p-cafe-infinito.webp)
+index	file_label	node_id	prompt_set	session_id
+0	p-supervelocidade	Nc6yslPHgqam9lPfloBz	sim	ysJSWG9ZsVcxrm76OaiZ
+1	p-voo	1hZd8OLCbXIpLoqq4DNe	sim	qWXwqLVlbinyLLZXu7fI
+2	p-visao-de-raio-x	WE7FrpFhKaiq18xx0vAV	sim	YsQvkDgS3Ux06maxkPFp
+3	p-teletransporte	wauFXBa62KGq3ZdYFuyk	sim	TZWYWytw4nvWf7GhiVBE
+4	p-telecinese	CSdUIF5HgQugar1cqohj	sim	c6G1CdAhRTOnb9qCd7Ez
+5	p-pirocinese	7JKvDt8pAXi3b0ClVdWU	sim	La7sgtCDAElPNFozQbt4
+6	p-criocinese	m1ErzQOCNJbIVLJ5Z18t	sim	6M6PQsIgebsk9RIlPNzq
+7	p-eletrocinese	nNeZlpnzTGkea2mp1yat	sim	3KqrV7x98FJOvfNN63O1
+8	p-respiracao-aquatica	Y1dPpMLEtLlYRWLtSPlW	sim	cVcDuFheT0eDkhatV91E
+9	p-elasticidade	q6KYSAPbDEYSbNlcPDGl	sim	rbZc8SF0Tn3DrlVHQlrR
+10	p-superaudicao	h8FuW4F0oto6srxTwW6G	sim	gSBBjvo2rkK36YKm3cPO
+11	p-fala-com-animais	EeMsZQ9uRPiXh8WzUrFB	sim	XzvHlvUFnyBGeIoCu586
+12	p-fotossintese	3HorgSQlKikoOvY0VgeL	sim	WLMhXFtruLDeUZtJzOFR
+13	p-duplicacao	DDKE4GcyWGA0J9U52jWq	sim	FISAbd0w8D9DbnkjJ0QH
+14	p-encolhimento	ij5QIgvl5VIkVjFPVx87	sim	yp2UCrf8yoWBcBdnfL7C
+15	p-gigantismo	N2YSd3Qob0rVhj1ySCMv	sim	wlAu9JJbSOFbZYK0y4Vi
+16	p-fator-de-cura	2hl1GF74WWf0omc4gx5x	sim	li9avNKdpYrH2KdeDiAf
+17	p-magnetismo	gyyrEYl5dqEvuX79yqSL	sim	9l4SzFdNyrFHDf8BtzsP
+18	p-sorte-absurda	2NRb4WEXvtgO4fGLPQJw	sim	ikXNjqMg4pYJsOdi2vlY
+19	p-pele-de-pedra	1zaF1J6vJQV6xoryGkUE	sim	49ZmdDU71z5wv01ARE6k
+20	p-grito-sonico	wKsD0j96IJ0CnbshFxcn	sim	OdvggWNR7be3rWYY7Rfy
+21	p-sombra-viva	94NhsuIP7P1f7NTHqbFq	sim	EUfy5QebUF2uTeZPJ9oT
+22	p-hackear-maquinas	9j6CCPwzmrLVY39oM23R	sim	jcqcOWR9WCwXShfuu8vs
+23	p-precognicao	IZAlqbufs2dcibuu7FZa	sim	2WunKCcImYoxVd1BR1Pp
+24	p-controle-do-vento	raxqFIaE1PUStc2ZT5FW	sim	SGLEMr3UyC5K6h2WiIkv
+25	p-hidrocinese	lUlfw18jCukEcxcDQxMf	sim	Zd3xb9tm5xa3fBtqvoY9
+26	p-brilho-intenso	ZsTznUtgV9Jn4O0ANw02	sim	jBRHT5m5gPG0svwGR3Ae
+27	p-pulo-gigante	LfaNBcHajOijeZQVbGQh	sim	IUMpuFkxcEtTwqbDwF4D
+28	p-absorcao-de-energia	pimwTdCWiJKJdvdtDLQz	sim	aGs3VWK4E77cAOzUKiyK
+29	p-camuflagem	ZtJUkddjqPqftqMHOGRs	sim	OumeWeMOAsr9rREaBw9b
+30	p-ecolocalizacao	HEHD5LeB2xokW73SDihI	sim	SoMvPtuMH9MvqmNVKqcV
+31	p-memoria-perfeita	MS1q5oBR8rEjZgt3zeHr	sim	RxXYb2kEXvOCeQrOYSBJ
+32	p-pausa-de-um-segundo	qnmkh3BxChBD8cqDBkM0	sim	uBVFCzMQUHAft6VUivtW
+33	p-estomago-de-aco	9XuqQlZjrOd2lnIsHqqw	sim	22dJ291QbyfurdFe0LOQ
+34	p-atravessar-paredes	fKA0ZPaijB9Hg3RwjUSm	sim	gWqJVFaDPXUF0YF55wEI
+35	p-visao-noturna	FU57EddY6P1lfHrsoui1	sim	6RwTeCCKcTM54bgVlNPH
+36	p-controle-de-plantas	kuXBALl0vivYjTBr0vNv	sim	zpoG1S2DumQtqgHdZ1fy
+37	p-ima-de-gatos	8hkgTkSoteS1R5YXV63j	sim	4oTEKUMUm442pNoJfgk6
+38	p-superagilidade	FaXEI29I7R7Wrj1jiFEk	sim	D5b5mwjtiG9zyeAPiYkw
+39	p-bolhas-indestrutiveis	e9MzDlrbTDKNJglEmg9R	sim	YV5Ibbb0mBMqSYlIWk5g
+40	p-origami-vivo	aVZEdadZmR1d7MSdkpgy	sim	VIyBE6x8eH2TpFs9MQj3
+41	p-tinta-viva	bvRJ9xv5vzUBcoIPK1a3	sim	wZXSsiJBWZSN0dhEZkyA
+42	p-sintonia-de-radio	R5ayHtrisNbEJNd61kGm	sim	AtEjDwkIDpHR4mNxbO8R
+43	p-pele-espelhada	eJPlCSG8l9TL39nJLnMx	sim	bq2hTfX4M7YhrqOlAiwV
+44	p-controle-de-areia	eoReR6UlBXWqOYAbmliy	sim	IFdyP1r8eLwjOtQBeNrp
+45	p-faro-canino	01UqcKTvGs4kktYjgXRn	sim	mx21brfaPTsuxxqTXmeg
+46	p-dobrar-metal	ExKHm0AJFDXRf40cH5za	sim	Vfz12aV5WQsyFLCnDKRZ
+47	p-maos-de-lava	VZa8wKTIANjjnKy6YaGE	sim	HpyFWUF9ZbtjS3WYCzkk
+48	p-halito-congelante	W58rkUNV5Jmep9Os6eqK	sim	wHBeXV6ExhSuyPH4aEHL
+49	p-neblina-portatil	sE2Fq45GiIBMPqepdATq	sim	nkq5J5OFh6oSpYmMlOt6
+50	p-choque-estatico	31af4AuqdAf7FPVanA4X	sim	x4JMyrLEKUgI7Hg86hT9
+51	p-ilusao-optica	svIVQ9AFt7QRlXx6WPtH	sim	vzrjE0nN8asUXL7HyyBd
+52	p-relogio-interno	HMhAiL6UMmMVZsHt33ez	sim	7Pjwhf88g0gDHTyg5W80
+53	p-gravidade-leve	tXXiAUYo3lACNdW5R3AM	sim	tIvzQ3ijfDOp4YDCf8ZS
+54	p-escudo-de-energia	0lhr6Nl1ilYWA6HsKseX	sim	NWBANpLwsQDIAA2qUgVk
+55	p-ondas-de-calor	EbKAPLfhVSchjZV0D95i	sim	r5DDkYv1C2WhIVk3ZIZu
+56	p-drone-companheiro	5jytIiNN7jri5wofVan3	sim	xZcnesQf2EUlge4AQuRy
+57	p-furia-esmeralda	szGfqWToqZgXd7YYTTBO	sim	k46V3beqhCE8yrPMj8OM
+58	p-anel-da-vontade	TbtoQrtOWdKe6kufJlxx	sim	8F1pYrcyrFpxLtnOQx4B
+59	p-reino-quantico	AVQkE7Y46YEk0C5euhuS	sim	DTOVMxWfTkXuB8LqLLfq
+60	p-armadura-de-reator	KnP8zqXjGV6l7HoZZSew	sim	ZpTd6824y4rIefd2O29z
+61	p-escudo-estelar	t0jsOyDhSG1LE7iaNA8y	sim	cVncqCDyUpqGs4mqxfED
+62	p-regeneracao-sarcastica	n7k7CYbFHamDt5ffWL73	sim	zvcMSpI2UcICBuE6VVcK
+63	p-sabre-de-plasma	kUxQZT7GRcDzjKOy4Ayv	sim	UOyzjXY2liBafT5L7ULs
+64	p-forca-mistica	ILIkJ3qr1tdKfDZZqtUZ	sim	Yrj06YdQoLyScyB0E5wU
+65	p-respiracao-do-sol	ecGrwqtY0x770FmJszg1	sim	muxHVNSGg5U8RqqIUiM7
+66	p-caderno-do-destino	Ya6HxF7U2DdNiGID9pu3	sim	wBk05pTGDjgKqK8AdW1O
+67	p-bola-de-chi	6Bs7KNNKwFINZOHKGZES	sim	fzYsoef7z6Fs3OjV6pPL
+68	p-cogumelo-gigante	qMHtkNGBjUoiUu4Sz0c9	sim	6V4Ia54IBOANOKgMmwt3
+69	p-pistola-de-portais	GplI3PTqtPmZw82W5lQj	sim	bd3yIOKqLAI3tQ1yPFGV
+70	p-cinto-de-utilidades	9B8wUrVMoaiAqIaIAGrl	sim	sOAOFVpcf3TXW1PlFO4E
+71	p-laco-da-verdade	YG6R1vupQm80MY6lE1Da	sim	yFdnWs0bTU3hgGGIpDE1
+72	p-velocidade-azul	F2LoFNqnhZZh760wfyEM	sim	lasq5R3nhDxMlEimaVXl
+73	p-tridente-das-mares	Q6L6VQd7WPuJ0wsHP2Vs	sim	5R3zshfL6XUORZMMx4gq
+74	p-visao-laser	z4UdYufnZoNT7ku6S1A3	sim	LtymUcFLwXgVl0qRFZkJ
+75	p-rainha-do-inverno	HQX5N5zCjyaB7yZYW2dT	sim	NKFJEn2q3E6v9WY5IKPH
+76	p-formigamento-do-perigo	gH5nQbzjkxQhamF2KB81	sim	iuTPlS8KE6r5G43y7toN
+77	p-mascara-do-caos	z8XaCr6GKQ5Ocv31jSjo	sim	kDPTyZMWwWMwlDQFe6aN
+78	p-po-de-fada	b1eOJ4GiNpHBwZS1erd5	sim	1TrqUJOzjFKsHDufKdWD
+79	p-bolso-do-futuro	qswHnLBTcw0bGeLyjNmd	sim	5cGAyQ1ZWJmo6kELep9z
+80	p-oito-portoes	9zjt8eecicjuS4I3x2tz	sim	RUAJhugAODFWr0uR8o0S
+81	p-alquimia-equivalente	ziLXhERBMRdDuK456bAf	sim	31HMp2CKQWE7ch7ynBcB
+82	p-poder-herdado	b1hRy76AeHofq4eh6cli	sim	78w9vvvUeFlfnijGn0Ka
+83	p-espirito-de-combate	HgZafS4c3ZMC0mWB6X5V	sim	UmFSFko3bDoL4I9IJYnl
+84	p-cabine-do-tempo	5KqtUa0K9zw0EVRhU9Rm	sim	1re1fhTKmLyWN3ZbXBu3
+85	p-carro-a-88-por-hora	24knazoR6uft4zWu4zAy	sim	76Zl2Ox4deoUt4Qs6cxk
+86	p-simbionte-faminto	UPxRLEeHKEGZCThMA6x8	sim	Obqvp6IDpnQy0Q9SaY6c
+87	p-motoqueiro-em-chamas	XZy4vlxUKQEkKNgRP50v	sim	BNp1XQDg4pBz8wFg8I0C
+88	p-cancao-de-ninar	rOLh1woFyKjBmxuplas4	sim	nYK7o3xuctpWT0OH2GfT
+89	p-bochechas-eletricas	a2oKgHVzpLIRhReNFnWv	sim	7zdTrA0sj9ob0Z5TNWSl
+90	p-esfera-de-captura	exWfOSzwOXVvnPSSacZQ	sim	bLJwM8qNiJiOrqYBlQYF
+91	p-cajado-do-mago-cinzento	tMCRhRntDRZ4h9ddZ4Mv	sim	iS9tCitpVrF6u8sllnQ0
+92	p-anel-da-invisibilidade	SI4bONbs4POfcnJLmIRM	sim	waY6ibs7RT6nndj4JNqh
+93	p-asas-de-anjo-caido	C9MWZ6j1sgn1rs9kkhkt	sim	oot4EYuZs1i3duASbMcG
+94	p-martelo-cartoon	5EKDcloAczCUZzbNM1NM	sim	VmLxTtRVU5IDdvbvj0in
+95	p-vassoura-de-corrida	hITrjd2Ajzsb1AiCLVIe	sim	IpATa8mBEyTpb4EJZkmk
+96	p-transformacao-lunar	3zpLPADzlq48Kgr3KYDn	sim	quTKkPQ93eEE7fE7VDqY
+97	p-combo-infinito	wDviZgqHZJRBOrQ4PdkJ	sim	QRkNs5YEIx8jRMRLlvqy
+98	p-mecha-gigante	bgKP39Slb1bFiWQRelWe	sim	bZwfSZVURytzpZtj9Psd
+99	p-ninja-das-sombras	zmr3DSu92tdK4rXF72qR	sim	APxw7I2ryBhgJaJtnKFl
+100	p-buraco-negro-portatil	7fzDN31eVkX21O5TfKnc	sim	fD3HsQhvUPfEGWFtkCYM
+101	p-supernova-interior	FNclcKI5MxmlA86K9Qao	sim	Mdv5dtykYWIrHOAP1ZbL
+102	p-tecelagem-da-realidade	1MjhopbRKgYQBpnGsZKK	sim	RJP6225ykw9KR7RNEXv8
+103	p-onipresenca	Fu0Iv4HjxmAWZ0DYP26i	sim	JTyVEu7avvsybfsy8jza
+104	p-paradoxo-vivo	7bhw7ksqeTOTXvven8wr	sim	x7GiNGyFoTAfVlj3D9Br
+105	p-multiversalidade	1wtoPtWyNJiib45V1Onx	sim	LBaggH5W16fgkvaYtLqd
+106	p-coracao-de-estrela	E1NvczFDXT39cetfZEaZ	sim	AIUx2SwA3Uws3CaUVkcO
+107	p-entropia-reversa	ZUEv2ivMXaivA9WIAV5j	sim	q1SVy1EqPXwrGcWQcGhw
+108	p-nome-verdadeiro	K4XtpuIFWUWzo668AQme	sim	T2D9ayJ68UPGqxJcdBfa
+109	p-vacuo-absoluto	GDZe0FPB19ELkzz5Opt7	sim	N1ELzULHbzLfuLfShz21
+110	p-fenix-eterna	d3hytJNbaRYMkmP8uIOs	sim	4kU9VI7QuFRCTaGf8Ln8
+111	p-leviata-abissal	yhFTQVtpJzjNps9DRowu	sim	YGGgPILZDvyCxQSV4yvf
+112	p-inverno-cosmico	Nocyii1jlVM0g5rxx2mI	sim	agvoqPS7yNJyb9cVUMSq
+113	p-relampago-primordial	LzQ4Hux0mlqBLXmlnwTz	sim	qMMgzRxf9CnCIwBefvYu
+114	p-mente-colmeia-galactica	dZL5mfq0MvrNaKw7cA1v	sim	ZmZOS0qPsyuWMVmdPIGJ
+115	p-genese-verde	JRQIPNQg5bH2UHT5dDxy	sim	88jIwtJ9B0QgQWuRqVSH
+116	p-singularidade-tecnologica	GTZxyVQvvbKTv0VdmxGv	sim	yFuqcltyre9yqzn8oTbL
+117	p-ressonancia-planetaria	7nsZDG1o95YaRz8XsB40	sim	SAJOsiF2JcwlEsRSkdIc
+118	p-cronofagia	52o0MRDTP6tENFlPIp3p	sim	nTV7GxIew2jcT71qU1Z7
+119	p-arquiteto-de-dimensoes	3HmpKv3c10AsRJCs0b2K	sim	o3neBCdbzPbTGNUYjhdf
+120	p-instinto-prateado	rYYiFVrbY8KnC7WpOfTD	sim	mYGw72JNSQQUSaE3hu9i
+121	p-infinito-entre-nos	RI0mLA98LXwer28GEBil	sim	ks9XlN2AFliSU9hjLAme
+122	p-rei-das-sombras-erguidas	X06osimaYCpJUPvmDQu1	sim	Z1whmKZydIBTsKhT0WvX
+123	p-espada-que-corta-o-destino	jSouavD4Z8XIFpyoIB1v	sim	oNhpuGkCjYC6yegsF1so
+124	p-tita-fundador	NLoZBs7m9qBPOZlvatQP	sim	JUoRVlbvWcKauLRNMUGT
+125	p-olhar-medusa-estelar	KJFZ7FffWx2g6Lb1Mtvh	sim	ZxDNEeAtgljAUPNkTsTj
+126	p-guardiao-do-multiverso	E5NWakEOFrwgRBAgHSlv	sim	DxOL3KXyxUFo4rRO4BqA
+127	p-ultimo-bit	DYxGMZ3XKtZqXXza2PRb	sim	dgf1xs3AIXm3L3lROLS1
+128	p-aurora-infinita	LdjTRZiYICHcqzmIFIhq	sim	xxc1VKiJ13yL6iKFTymH
+129	p-mare-do-fim-do-mundo	C6uKrcu9a2j3VFRHcPqX	sim	aKOVLtyl7rclC5qenxmu
+pilot	p-cafe-infinito	FuGkaUKYuc7B9hg1hcMe	sim (ja gerado: public/art/p-cafe-infinito.webp)	
