@@ -9,3 +9,5 @@ Todas as 155 artes ficam no flow `CsI8LCeomUpLIssvmFOA` ("SUPERPACK - artes das 
 - `krea-signatures.tsv` e `recraft-nodes.tsv`: mapa de nós usado na geração (as sessões podem estar
   desatualizadas nas artes refeitas; a geração final está sempre em `final-art-list.tsv`).
 - `../art-prompts.json`: o prompt final de cada arte, igual ao que está no nó.
+
+- `extra-8-art-list.tsv`: as 8 artes dos poderes que ficaram fora da lista das 155 (mesmo formato, Recraft em WebP).
