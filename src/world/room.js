@@ -6,6 +6,7 @@ import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { woodTexture, wallTexture, floorTexture, rugTexture, posterTexture } from './textures.js';
 import { createSkyMaterial } from './sky.js';
 import { CARD_SIZE } from '../cards/card3d.js';
+import { buildLampModel, buildMug, buildBook, bookPagesMaterial, buildSucculent, buildSnakePlant } from './props.js';
 
 export const DESK_Y = 0.76;
 export const ROOM = { minX: -2.4, maxX: 2.4, minZ: -1.0, maxZ: 2.6, h: 2.7 };
@@ -240,32 +241,10 @@ export class Room {
 
   buildLamp() {
     const R = this.root, M = this.mats;
-    const g = new THREE.Group();
+    const { group: g, bulbPos, shadeMat } = buildLampModel(M);
     g.position.set(-0.68, DESK_Y, -0.82);
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.02, 32), M.metal);
-    base.position.y = 0.01;
-    base.castShadow = true;
-    g.add(base);
-    const arm1 = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.36), M.metal);
-    arm1.position.set(0.03, 0.19, 0);
-    arm1.rotation.z = -0.2;
-    g.add(arm1);
-    const arm2 = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.3), M.metal);
-    arm2.position.set(0.15, 0.4, 0.06);
-    arm2.rotation.z = -1.1;
-    arm2.rotation.x = 0.3;
-    g.add(arm2);
-    const shadeMat = new THREE.MeshStandardMaterial({ color: '#e8d6b8', roughness: 0.6, side: THREE.DoubleSide });
     this.mats.lampShade = shadeMat;
-    const shade = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.12, 32, 1, true), shadeMat);
-    shade.position.set(0.27, 0.42, 0.12);
-    shade.rotation.z = 0.7;
-    shade.rotation.x = -0.35;
-    shade.castShadow = true;
-    g.add(shade);
-    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.03, 16, 12), M.bulb);
-    bulb.position.set(0.28, 0.39, 0.13);
-    g.add(bulb);
+    const bulb = { position: bulbPos };
     R.add(g);
     this.lampGroup = g;
     const spot = new THREE.SpotLight('#ffc27a', 9, 3.5, 0.95, 0.65, 2);
@@ -286,67 +265,34 @@ export class Room {
   }
 
   buildProps() {
-    const R = this.root, M = this.mats;
+    const R = this.root;
     // caneca
-    const mugMat = new THREE.MeshStandardMaterial({ color: '#e85d4a', roughness: 0.35 });
+    const { group: mug, mat: mugMat } = buildMug();
     this.mats.mug = mugMat;
-    const mug = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.036, 0.1, 32, 1, true), mugMat);
-    body.position.y = 0.05;
-    body.castShadow = true;
-    const bottom = new THREE.Mesh(new THREE.CircleGeometry(0.036, 32), mugMat);
-    bottom.rotation.x = -Math.PI / 2;
-    bottom.position.y = 0.002;
-    const coffee = new THREE.Mesh(new THREE.CircleGeometry(0.038, 32), new THREE.MeshStandardMaterial({ color: '#3a2010', roughness: 0.15 }));
-    coffee.rotation.x = -Math.PI / 2;
-    coffee.position.y = 0.085;
-    const handle = new THREE.Mesh(new THREE.TorusGeometry(0.025, 0.007, 12, 24, Math.PI), mugMat);
-    handle.position.set(0.04, 0.05, 0);
-    handle.rotation.z = -Math.PI / 2;
-    mug.add(body, bottom, coffee, handle);
     mug.position.set(0.74, DESK_Y, -0.66);
     mug.rotation.y = -0.6;
     R.add(mug);
     this.mugPos = mug.position.clone().add(new THREE.Vector3(0, 0.1, 0));
-    // livros
+    // livros empilhados
     const bookColors = ['#3a5a8a', '#8a3a3a', '#d8b04a', '#3a7a5a'];
+    const pagesMat = bookPagesMaterial();
+    const thick = [0.034, 0.028, 0.04, 0.03];
+    let y = DESK_Y;
     for (let i = 0; i < 4; i++) {
-      const b = box(0.2 - i * 0.012, 0.035, 0.15 - i * 0.008, new THREE.MeshStandardMaterial({ color: bookColors[i], roughness: 0.7 }), 0.004);
-      b.position.set(-0.76, DESK_Y + 0.018 + i * 0.035, -0.45);
+      const b = buildBook(0.2 - i * 0.012, thick[i], 0.15 - i * 0.008, bookColors[i], box, pagesMat);
+      b.position.set(-0.76, y + thick[i] / 2, -0.45);
       b.rotation.y = (i % 2 ? 0.15 : -0.1) + i * 0.05;
+      y += thick[i];
       R.add(b);
     }
-    // vasinho com suculenta
-    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.035, 0.07, 24), new THREE.MeshStandardMaterial({ color: '#c98a5a', roughness: 0.8 }));
-    pot.position.set(0.6, DESK_Y + 0.035, -0.9);
-    pot.castShadow = true;
-    R.add(pot);
-    const leafMat = new THREE.MeshStandardMaterial({ color: '#5aa86a', roughness: 0.6 });
-    this.mats.leaf = leafMat;
-    for (let i = 0; i < 9; i++) {
-      const l = new THREE.Mesh(new THREE.SphereGeometry(0.02, 12, 8), leafMat);
-      const a = (i / 9) * Math.PI * 2;
-      l.scale.set(0.6, 1.6, 0.6);
-      l.position.set(0.6 + Math.cos(a) * 0.02, DESK_Y + 0.09 + (i % 3) * 0.01, -0.9 + Math.sin(a) * 0.02);
-      l.rotation.set(Math.sin(a) * 0.6, 0, -Math.cos(a) * 0.6);
-      l.castShadow = true;
-      R.add(l);
-    }
-    // planta grande no chão (canto)
-    const bigPot = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.35, 24), new THREE.MeshStandardMaterial({ color: '#efe6da', roughness: 0.7 }));
-    bigPot.position.set(1.35, 0.175, -0.7);
-    bigPot.castShadow = true;
-    R.add(bigPot);
-    for (let i = 0; i < 14; i++) {
-      const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 8), leafMat);
-      const a = (i / 14) * Math.PI * 2;
-      const h = 0.45 + (i % 4) * 0.12;
-      leaf.scale.set(0.5, 1.8, 0.2);
-      leaf.position.set(1.35 + Math.cos(a) * 0.12, h, -0.7 + Math.sin(a) * 0.12);
-      leaf.rotation.set(Math.sin(a) * 0.5, a, -Math.cos(a) * 0.5);
-      leaf.castShadow = true;
-      R.add(leaf);
-    }
+    // suculenta
+    const succ = buildSucculent();
+    succ.position.set(0.6, DESK_Y, -0.9);
+    R.add(succ);
+    // espada-de-são-jorge no canto
+    const plant = buildSnakePlant();
+    plant.position.set(1.35, 0, -0.7);
+    R.add(plant);
   }
 
   buildShelf() {
