@@ -1,0 +1,11 @@
+# Artes das cartas (ElevenLabs)
+
+Todas as 155 artes ficam no flow `CsI8LCeomUpLIssvmFOA` ("SUPERPACK - artes das cartas").
+
+- `final-art-list.tsv`: a lista final, revisada. Uma linha por arte: nó, flow, id da geração escolhida,
+  modelo, formato de origem e caminho de destino no repo. É essa lista que deve ser baixada.
+  - 25 assinaturas (`s-*`) vêm do Krea 3 em PNG; converter pra WebP ao salvar em `public/art/`.
+  - 130 poderes (`p-*`) vêm do Recraft v4.1 Flash já em WebP.
+- `krea-signatures.tsv` e `recraft-nodes.tsv`: mapa de nós usado na geração (as sessões podem estar
+  desatualizadas nas artes refeitas; a geração final está sempre em `final-art-list.tsv`).
+- `../art-prompts.json`: o prompt final de cada arte, igual ao que está no nó.
