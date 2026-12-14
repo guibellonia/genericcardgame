@@ -22,9 +22,9 @@ export class Hud {
     });
     bus.on('achievement', (a) => {
       sfx.fanfare(659);
-      toast(`Conquista: ${a.name}`, { sub: `${a.desc} · +${fmt(a.reward)}`, icon: '🏆', color: '#ffd23d', dur: 4200 });
+      toast(`Conquista: ${a.name}`, { sub: `${a.desc} · +${fmt(a.reward)}`, icon: 'trophy', color: '#a8802c', dur: 4200 });
     });
-    bus.on('theme-unlocked', (id) => toast(`Tema desbloqueado: ${THEME_BY_ID[id].name}`, { sub: 'Troque no app Quarto do celular', icon: '🛋️', color: '#b45cff', dur: 4500 }));
+    bus.on('theme-unlocked', (id) => toast(`Tema desbloqueado: ${THEME_BY_ID[id].name}`, { sub: 'Troque no app Quarto do celular', icon: 'sofa', color: '#7a6798', dur: 4500 }));
     $('#btn-mute').addEventListener('click', () => {
       state.settings.muted = !state.settings.muted;
       $('#btn-mute').classList.toggle('off', state.settings.muted);

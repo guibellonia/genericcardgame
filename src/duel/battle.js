@@ -13,6 +13,7 @@ import { weightedIndex, rngFrom, pick } from '../core/rng.js';
 import { sfx, duckMusic } from '../core/audio.js';
 import { h, $, hint, fmt, toast } from '../ui/dom.js';
 import { hypeText, flash } from '../fx/hype.js';
+import { icon3d } from '../ui/icons3d.js';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const BOT_NAMES = ['Robô Ricardo', 'DuelBot 3000', 'Sra. Pixel', 'Capitão Bug', 'NPC Nervoso', 'Bot Bolado', 'Aranha.exe', 'Lenda Local', 'Cara do Cartão', 'Vovó Vortex', 'Kid Cometa', 'Mestre Mofo'];
@@ -70,7 +71,7 @@ export class Battle {
     const g = this.game;
     const deck = currentDeck();
     if (deck.length < 5) {
-      toast('Você precisa de 5 cartas', { icon: '✕', color: '#ff6a6a' });
+      toast('Você precisa de 5 cartas', { icon: 'cross', color: '#b03c35' });
       return;
     }
     g.setMode('duel');
@@ -134,7 +135,7 @@ export class Battle {
     const el = h('div', { class: 'vs-screen' },
       h('div', { class: 'vs-side me' }, h('b', {}, state.name), h('span', { style: { color: me.color } }, `${me.name} · ${state.mmr}`)),
       h('div', { class: 'vs-mid' }, 'VS'),
-      h('div', { class: 'vs-side them' }, h('b', {}, opp.name + (opp.online ? '' : ' 🤖')), h('span', { style: { color: them.color } }, `${them.name} · ${opp.mmr}`)),
+      h('div', { class: 'vs-side them' }, h('b', {}, opp.name + (opp.online ? '' : ' (bot)')), h('span', { style: { color: them.color } }, `${them.name} · ${opp.mmr}`)),
     );
     $('#overlay-layer').append(el);
     sfx.boom();
@@ -265,9 +266,9 @@ export class Battle {
     const el = ELEMENTS[u.el];
     bar.append(
       h('div', { class: 'ab-info' }, h('b', {}, u.name), h('small', {}, `ATK ${u.atk} · VEL ${u.spd}`)),
-      h('button', { class: 'ab-btn' + (this.pendingKind === 'attack' ? ' on' : ''), onclick: () => this.choose('attack') }, '⚔ Atacar'),
+      h('button', { class: 'ab-btn' + (this.pendingKind === 'attack' ? ' on' : ''), onclick: () => this.choose('attack') }, icon3d('swords', 20, 'i3d inl'), 'Atacar'),
       h('button', { class: 'ab-btn special' + (this.pendingKind === 'special' ? ' on' : ''), disabled: u.cd > 0, onclick: () => this.choose('special'), title: el.abilityDesc },
-        `✦ ${el.abilityName}`, u.cd > 0 ? h('small', {}, ` (${u.cd})`) : h('small', {}, ' ' + el.abilityDesc)),
+        icon3d('star', 20, 'i3d inl'), el.abilityName, u.cd > 0 ? h('small', {}, ` (${u.cd})`) : h('small', {}, ' ' + el.abilityDesc)),
     );
     gsap.fromTo(bar, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out' });
   }
@@ -308,9 +309,9 @@ export class Battle {
         this.onHit({ uid: ev.uid, dmg: ev.dmg, ko: ev.ko, crit: false, elem: 1 });
         await wait(450);
       } else if (ev.t === 'extra') {
-        this.floatText(a.actor, '⏩ Turno extra!', 'status');
+        this.floatText(a.actor, 'Turno extra!', 'status');
       } else if (ev.t === 'skip') {
-        toast(ev.side === this.mySide ? 'Seu time está congelado!' : 'Oponente congelado!', { icon: '❄', color: '#7fdcff' });
+        toast(ev.side === this.mySide ? 'Seu time está congelado!' : 'Oponente congelado!', { icon: 'snow', color: '#5d8fb5' });
       } else if (ev.t === 'win') {
         this.refreshBars();
         await wait(500);
@@ -336,7 +337,7 @@ export class Battle {
     this.floatText(hit.uid, txt, hit.crit ? 'crit' : 'dmg');
     if (hit.elem > 1) this.floatText(hit.uid, 'SUPER EFETIVO!', 'eff', 300);
     if (hit.elem < 1) this.floatText(hit.uid, 'pouco efetivo', 'weak', 300);
-    if (hit.absorbed) this.floatText(hit.uid, `🛡 ${hit.absorbed}`, 'status', 150);
+    if (hit.absorbed) this.floatText(hit.uid, `escudo -${hit.absorbed}`, 'status', 150);
     this.refreshBars();
     if (hit.ko) {
       sfx.boom();
@@ -366,7 +367,9 @@ export class Battle {
       o.label.querySelector('.hp').style.width = `${(u.hp / u.maxHp) * 100}%`;
       o.label.querySelector('.sh').style.width = `${Math.min(100, (u.shield / u.maxHp) * 100)}%`;
       o.label.querySelector('.ut-hp').textContent = `${u.hp}/${u.maxHp}`;
-      o.label.querySelector('.ut-st').textContent = (u.burn ? '🔥' : '') + (u.frozen ? '❄' : '') + (u.weak ? '💤' : '') + (u.shield ? '🛡' : '') + (u.side === this.mySide && u.cd === 0 && u.alive ? '✦' : '');
+      const st = o.label.querySelector('.ut-st');
+      const want = [u.burn && 'flame', u.frozen && 'snow', u.weak && 'moon', u.shield && 'shield', u.side === this.mySide && u.cd === 0 && u.alive && 'star'].filter(Boolean);
+      if (st.dataset.k !== want.join()) { st.dataset.k = want.join(); st.replaceChildren(...want.map((n) => icon3d(n, 14, 'i3d st'))); }
     }
   }
 

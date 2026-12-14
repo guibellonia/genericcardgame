@@ -59,7 +59,7 @@ export class Market {
     if (l.sold) return false;
     if (!spend(l.price)) {
       sfx.error();
-      toast('Moedas insuficientes', { color: '#ff5c5c', icon: '✕' });
+      toast('Moedas insuficientes', { color: '#b03c35', icon: 'cross' });
       return false;
     }
     const b = this.bucket();
@@ -67,7 +67,7 @@ export class Market {
     for (const k of Object.keys(state.market.bought)) if (Number(k) < b - 1) delete state.market.bought[k];
     addCard(l.card.id, l.variant);
     sfx.coin();
-    toast(`Comprou ${l.card.name}`, { sub: `-${fmt(l.price)} moedas`, color: RARITIES[l.card.rarity].color, icon: '🛒' });
+    toast(`Comprou ${l.card.name}`, { sub: `-${fmt(l.price)} moedas`, color: RARITIES[l.card.rarity].color, icon: 'bag' });
     checkAchievements();
     save();
     return true;
@@ -117,7 +117,7 @@ export class Market {
         state.stats.sold++;
         const c = BY_ID.get(id);
         sfx.coin();
-        toast(`Vendida: ${c.name}`, { sub: `+${fmt(net)} moedas (taxa 5%)`, color: '#5cff9a', icon: '💰' });
+        toast(`Vendida: ${c.name}`, { sub: `+${fmt(net)} moedas (taxa 5%)`, color: '#2e7a52', icon: 'coins' });
         changed = true;
       }
     }

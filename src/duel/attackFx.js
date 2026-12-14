@@ -102,7 +102,7 @@ export class AttackFx {
       sfx.magic();
       await wait(500);
     }
-    for (const s of ev.status) if (s.s !== 'shield') this.B.floatText(s.uid, { burn: '🔥 Queimando', freeze: '❄ Congelado', weak: '💤 Enfraquecido' }[s.s], 'status');
+    for (const s of ev.status) if (s.s !== 'shield') this.B.floatText(s.uid, { burn: 'Queimando', freeze: 'Congelado', weak: 'Enfraquecido' }[s.s], 'status');
 
     await gsap.to(attacker.group.position, { y: base.y, x: base.x, z: base.z, duration: 0.35, ease: 'power2.inOut' });
     if (cutscene) await this.cutsceneOutro();
@@ -120,7 +120,7 @@ export class AttackFx {
     await g.rig.goTo({ x: p.x * 0.8, y: p.y + 0.2, z: p.z + 0.26, yaw: 0, pitch: -0.62, fov: 42 }, 0.9, 'power3.inOut');
     sfx.riser(1.3);
     const col = hex(fx.rarityColor);
-    hypeText(unit.name.toUpperCase(), { color: col, level: 4, sub: ev.kind === 'special' ? `✦ ${ELEMENTS[unit.el].abilityName}` : 'ATAQUE FINAL', dur: 1.1 });
+    hypeText(unit.name.toUpperCase(), { color: col, level: 4, sub: ev.kind === 'special' ? ELEMENTS[unit.el].abilityName : 'ATAQUE FINAL', dur: 1.1 });
     const grp = att.group;
     const base = att.base.clone();
     gsap.to(grp.position, { y: base.y + 0.09, z: base.z + 0.05, duration: 1.3, ease: 'power2.inOut' });
@@ -398,7 +398,7 @@ export class AttackFx {
     this.scene.add(s);
     gsap.to(s.scale, { x: 1, y: 1, z: 1, duration: 0.4, ease: 'back.out(2)' });
     gsap.to(s.material, { opacity: 0, duration: 0.6, delay: 0.5, onComplete: () => { s.removeFromParent(); s.geometry.dispose(); } });
-    this.B.floatText(obj.unit.uid, '🛡 Escudo', 'status');
+    this.B.floatText(obj.unit.uid, 'Escudo', 'status');
     this.B.refreshBars();
   }
 }

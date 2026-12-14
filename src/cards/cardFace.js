@@ -175,7 +175,8 @@ export function drawCardFace(ctx, card, variant) {
   lines.forEach((l, i) => ctx.fillText(l, 42, dy + 26 + i * 27));
   ctx.font = '600 16px "Work Sans", system-ui, sans-serif';
   ctx.fillStyle = mix(el.colors[0], '#ffffff', 0.4);
-  ctx.fillText(`✦ ${el.abilityName}`, 42, dy + 88);
+  ctx.save(); ctx.translate(48, dy + 82); ctx.rotate(Math.PI / 4); ctx.fillRect(-4, -4, 8, 8); ctx.restore();
+  ctx.fillText(el.abilityName, 62, dy + 88);
   ctx.font = '15px "Work Sans", system-ui, sans-serif';
   ctx.fillStyle = 'rgba(255,255,255,0.65)';
   ctx.fillText(el.abilityDesc, 42, dy + 110);

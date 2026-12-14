@@ -74,7 +74,7 @@ export class Displays {
     // a mesma cópia não pode estar exposta duas vezes se não houver cópias suficientes
     const used = [...state.display.desk, ...state.display.shelf].filter((k) => k === key).length;
     if (used >= (state.collection[key] || 0)) {
-      toast('Todas as cópias desta carta já estão expostas', { icon: '✕', color: '#ff6a6a' });
+      toast('Todas as cópias desta carta já estão expostas', { icon: 'cross', color: '#b03c35' });
       if (fromC3) this.flyToAlbum(fromC3);
       return;
     }
@@ -91,7 +91,7 @@ export class Displays {
       i = worst;
       const old = this.unmount(where, i);
       if (old) {
-        toast(`${BY_ID.get(parseKey(old.key).id).name} voltou ao álbum`, { icon: '📖', color: '#8ab4ff' });
+        toast(`${BY_ID.get(parseKey(old.key).id).name} voltou ao álbum`, { icon: 'book', color: '#3d5a8a' });
         this.flyToAlbum(old.c3);
       }
     }
@@ -193,7 +193,7 @@ export class Displays {
       h('h2', {}, card.name),
       h('p', {}, card.desc),
       h('div', { class: 'ins-stats' }, h('span', {}, `ATK ${st.atk}`), h('span', {}, `HP ${st.hp}`), h('span', {}, `VEL ${st.spd}`)),
-      h('p', { class: 'muted' }, `${el.name} · ✦ ${el.abilityName}: ${el.abilityDesc}`),
+      h('p', { class: 'muted' }, `${el.name} · ${el.abilityName}: ${el.abilityDesc}`),
       h('p', { class: 'muted' }, `Valor estimado: ${fmt(cardValue(card.rarity, variant))}`),
       h('small', { class: 'muted' }, 'Arraste para girar a carta'),
       h('div', { class: 'row' },

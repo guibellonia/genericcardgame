@@ -50,7 +50,7 @@ function lockscreen(theme) {
   x.fillText('SUPERPACK', 54, 418);
   x.fillStyle = '#fff';
   x.font = '18px "Work Sans", system-ui';
-  x.fillText(state.freePack ? 'Seu pacote grátis chegou!' : 'Novos pacotes na loja ✦', 54, 448);
+  x.fillText(state.freePack ? 'Seu pacote grátis chegou!' : 'Novos pacotes na loja', 54, 448);
   return c;
 }
 

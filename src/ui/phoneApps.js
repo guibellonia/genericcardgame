@@ -9,22 +9,24 @@ import { BY_ID, parseKey, TOTAL_CARDS } from '../data/catalog.js';
 import { thumbCanvas } from '../cards/cardFace.js';
 import { sfx, applyVolume } from '../core/audio.js';
 import { bus } from '../core/events.js';
+import { icon3d } from './icons3d.js';
+import { lineIcon } from './lineIcons.js';
 
 const APPS = [
-  { id: 'shop', name: 'Loja', ico: '🛍️', color: '#ff8a3d' },
-  { id: 'market', name: 'Mercado', ico: '📈', color: '#3dd68c' },
-  { id: 'duel', name: 'Duelo', ico: '⚔️', color: '#ff3d6a' },
-  { id: 'album', name: 'Álbum', ico: '📖', color: '#5c8aff' },
-  { id: 'themes', name: 'Quarto', ico: '🛋️', color: '#b45cff' },
-  { id: 'achievements', name: 'Conquistas', ico: '🏆', color: '#ffd23d' },
-  { id: 'settings', name: 'Ajustes', ico: '⚙️', color: '#8a94a6' },
+  { id: 'shop', name: 'Loja', ico: 'bag', color: '#f1e3d3' },
+  { id: 'market', name: 'Mercado', ico: 'chart', color: '#dcebe1' },
+  { id: 'duel', name: 'Duelo', ico: 'swords', color: '#ecdcda' },
+  { id: 'album', name: 'Álbum', ico: 'book', color: '#dce3ee' },
+  { id: 'themes', name: 'Quarto', ico: 'sofa', color: '#e6e0ee' },
+  { id: 'achievements', name: 'Conquistas', ico: 'trophy', color: '#f0e6cf' },
+  { id: 'settings', name: 'Ajustes', ico: 'gear', color: '#e4e5e8' },
 ];
 
-function sparkline(values, w = 120, hgt = 32, color = '#5cff9a') {
+function sparkline(values, w = 120, hgt = 32, color = '#2e7a52') {
   const min = Math.min(...values), max = Math.max(...values);
   const pts = values.map((v, i) => `${(i / (values.length - 1)) * w},${hgt - ((v - min) / Math.max(1, max - min)) * (hgt - 4) - 2}`).join(' ');
   const up = values[values.length - 1] >= values[0];
-  const c = up ? color : '#ff6a6a';
+  const c = up ? color : '#b03c35';
   const svg = `<svg width="${w}" height="${hgt}" viewBox="0 0 ${w} ${hgt}"><polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${pts}"/></svg>`;
   return h('span', { class: 'spark', html: svg });
 }
@@ -70,7 +72,7 @@ export class PhoneApps {
     const fn = this['app_' + app];
     if (app !== 'home') {
       const meta = APPS.find((a) => a.id === app);
-      page.append(h('div', { class: 'ph-top' }, h('button', { class: 'ph-back', onclick: () => { sfx.click(); this.show('home'); } }, '‹'), h('b', {}, meta?.name || '')));
+      page.append(h('div', { class: 'ph-top' }, h('button', { class: 'ph-back', title: 'Voltar', onclick: () => { sfx.click(); this.show('home'); } }, lineIcon('back', 20)), h('b', {}, meta?.name || '')));
     }
     const body = h('div', { class: 'ph-body' });
     page.append(body);
@@ -101,14 +103,14 @@ export class PhoneApps {
           state.lastDaily = Date.now();
           addCoins(250, 'daily');
           sfx.coin();
-          toast('Bônus diário!', { sub: '+250 moedas', icon: '🎁' });
+          toast('Bônus diário!', { sub: '+250 moedas', icon: 'gift' });
           save();
           e.currentTarget.remove();
         },
-      }, '🎁 Pegar bônus diário (+250)'),
-      state.freePack && h('button', { class: 'ph-banner gold', onclick: () => this.show('shop') }, '✦ Você tem 1 pacote grátis!'),
+      }, icon3d('gift', 22, 'i3d inl'), 'Pegar bônus diário (+250)'),
+      state.freePack && h('button', { class: 'ph-banner gold', onclick: () => this.show('shop') }, icon3d('package', 22, 'i3d inl'), 'Você tem 1 pacote grátis!'),
       h('div', { class: 'ph-grid' }, APPS.map((a) =>
-        h('button', { class: 'app-icon', style: { '--c': a.color }, onclick: () => { sfx.click(); this.show(a.id); } }, h('span', { class: 'ai' }, a.ico), h('small', {}, a.name)),
+        h('button', { class: 'app-icon', style: { '--c': a.color }, onclick: () => { sfx.click(); this.show(a.id); } }, h('span', { class: 'ai' }, icon3d(a.ico, 46)), h('small', {}, a.name)),
       )),
       h('div', { class: 'ph-stats' },
         h('div', {}, h('b', {}, state.uniqueCount), h('small', {}, `/ ${TOTAL_CARDS} cartas`)),
@@ -207,7 +209,7 @@ export class PhoneApps {
             h('div', { class: 'm-info' }, h('b', {}, c.name), h('small', {}, `x${freeCount(k)} · mercado: ${fmt(price)}`), sparkline(m.history(id, variant), 90, 20)),
             h('div', { class: 'm-side col' },
               h('button', { class: 'buy sm', onclick: () => this.listDialog(k, price) }, 'Anunciar'),
-              h('button', { class: 'ghost sm', onclick: () => { const v = m.quickSell(k); toast(`Vendida por ${fmt(v)}`, { icon: '💰', color: '#5cff9a' }); this.refresh(); } }, `Rápida ${fmt(price * 0.55)}`),
+              h('button', { class: 'ghost sm', onclick: () => { const v = m.quickSell(k); toast(`Vendida por ${fmt(v)}`, { icon: 'coins', color: '#2e7a52' }); this.refresh(); } }, `Rápida ${fmt(price * 0.55)}`),
             ),
           );
           content.append(row);
@@ -245,7 +247,7 @@ export class PhoneApps {
       range, speed,
       h('div', { class: 'row' },
         h('button', { class: 'ghost', onclick: () => dlg.remove() }, 'Cancelar'),
-        h('button', { class: 'buy', onclick: () => { this.game.market.list(key, price); sfx.coin(); toast('Anúncio publicado', { icon: '📣' }); dlg.remove(); this.marketTab = 'mine'; this.refresh(); } }, 'Publicar'),
+        h('button', { class: 'buy', onclick: () => { this.game.market.list(key, price); sfx.coin(); toast('Anúncio publicado', { icon: 'megaphone' }); dlg.remove(); this.marketTab = 'mine'; this.refresh(); } }, 'Publicar'),
       ),
     );
     this.root.append(dlg);
@@ -266,9 +268,9 @@ export class PhoneApps {
       h('div', { class: 'ph-sub' }, 'Seu deck', h('button', { class: 'link', onclick: () => this.phone.close(() => this.game.album.open({ deckMode: true })) }, 'editar')),
       h('div', { class: 'deck-row' }, deck.map((k) => { const { id, variant } = parseKey(k); return thumbCanvas(BY_ID.get(id), variant, 62); })),
       deck.length < 5 && h('p', { class: 'ph-note warn' }, 'Você precisa de 5 cartas para duelar. Abra mais pacotes!'),
-      h('button', { class: 'big-btn ranked', disabled: deck.length < 5, onclick: () => this.startDuel('ranked') }, '⚔ Ranqueada'),
+      h('button', { class: 'big-btn ranked', disabled: deck.length < 5, onclick: () => this.startDuel('ranked') }, icon3d('swords', 22, 'i3d inl'), 'Ranqueada'),
       h('button', { class: 'big-btn', disabled: deck.length < 5, onclick: () => this.startDuel('casual') }, 'Casual'),
-      h('p', { class: 'ph-note' }, this.game.net?.connected ? '🟢 Servidor online conectado' : 'Se nenhum jogador for encontrado, você enfrenta um bot do seu nível.'),
+      h('p', { class: 'ph-note' }, this.game.net?.connected ? [h('span', { class: 'on-dot' }), 'Servidor online conectado'] : 'Se nenhum jogador for encontrado, você enfrenta um bot do seu nível.'),
     );
   }
   startDuel(mode) {
@@ -298,7 +300,7 @@ export class PhoneApps {
     body.append(h('p', { class: 'ph-note' }, `${done} de ${ACHIEVEMENTS.length} desbloqueadas`));
     for (const a of ACHIEVEMENTS) {
       const ok = !!state.achievements[a.id];
-      body.append(h('div', { class: 'ach' + (ok ? ' ok' : '') }, h('span', { class: 'ach-ico' }, ok ? '🏆' : '🔒'), h('div', { class: 'm-info' }, h('b', {}, a.name), h('small', {}, a.desc)), h('small', { class: 'reward' }, '+' + fmt(a.reward))));
+      body.append(h('div', { class: 'ach' + (ok ? ' ok' : '') }, h('span', { class: 'ach-ico' }, icon3d(ok ? 'trophy' : 'lock', 32)), h('div', { class: 'm-info' }, h('b', {}, a.name), h('small', {}, a.desc)), h('small', { class: 'reward' }, '+' + fmt(a.reward))));
     }
   }
 

@@ -21,7 +21,7 @@ export class Tutorial {
       { text: '', wait: (done) => this.once('pack-opened', () => true, done) },
       { text: 'Aperte Q para ver sua estante', wait: (done) => this.once('turned', () => true, done) },
       { text: 'Aperte Q de novo para voltar', wait: (done) => this.once('turned', () => true, done) },
-      { text: 'Pronto! Colecione, exponha e duele ✦', wait: (done) => setTimeout(done, 3500) },
+      { text: 'Pronto! Colecione, exponha e duele.', wait: (done) => setTimeout(done, 3500) },
     ];
   }
 

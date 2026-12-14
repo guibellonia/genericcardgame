@@ -11,6 +11,8 @@ import { thumbCanvas } from '../cards/cardFace.js';
 import { drawGlyph } from '../cards/art.js';
 import { sfx } from '../core/audio.js';
 import { h, $, openModal, fmt, toast } from '../ui/dom.js';
+import { icon3d } from '../ui/icons3d.js';
+import { lineIcon } from '../ui/lineIcons.js';
 
 const PER_PAGE = 12;
 
@@ -146,7 +148,7 @@ export class Album {
         h('select', { onchange: (e) => { this.filters.el = e.target.value; this.page = 0; this.render(); } },
           h('option', { value: '' }, 'Todos elementos'), ELEMENT_KEYS.map((k) => h('option', { value: k, selected: this.filters.el === k }, ELEMENTS[k].name))),
         h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: this.filters.mine, onchange: (e) => { this.filters.mine = e.target.checked; this.page = 0; this.render(); } }), 'só as minhas'),
-        h('button', { class: 'close-x', onclick: () => this.close() }, '✕'),
+        h('button', { class: 'close-x', title: 'Fechar', onclick: () => this.close() }, lineIcon('close')),
       ),
     );
     this.gridWrap = h('div', { class: 'album-book' });
@@ -202,9 +204,9 @@ export class Album {
     }
     this.pager.innerHTML = '';
     this.pager.append(
-      h('button', { disabled: this.page === 0, onclick: () => { this.page--; this.renderGrid(-1); } }, '‹'),
+      h('button', { disabled: this.page === 0, onclick: () => { this.page--; this.renderGrid(-1); }, title: 'Página anterior' }, lineIcon('prev')),
       h('span', {}, `página ${this.page + 1} / ${pages}`),
-      h('button', { disabled: this.page >= pages - 1, onclick: () => { this.page++; this.renderGrid(1); } }, '›'),
+      h('button', { disabled: this.page >= pages - 1, onclick: () => { this.page++; this.renderGrid(1); }, title: 'Próxima página' }, lineIcon('next')),
     );
   }
 
@@ -235,16 +237,16 @@ export class Album {
           h('h2', {}, c.name),
           h('p', {}, c.desc),
           h('div', { class: 'ins-stats' }, h('span', {}, `ATK ${st.atk}`), h('span', {}, `HP ${st.hp}`), h('span', {}, `VEL ${st.spd}`)),
-          h('p', { class: 'muted' }, `${el.name} · ✦ ${el.abilityName}: ${el.abilityDesc}`),
+          h('p', { class: 'muted' }, `${el.name} · ${el.abilityName}: ${el.abilityDesc}`),
           h('div', { class: 'variants' }, VARIANTS.map((vv) => h('button', {
             class: 'vbtn v' + vv.id + (vv.id === v ? ' on' : ''), disabled: !owned(c.id, vv.id),
             onclick: () => { v = vv.id; draw(); },
           }, `${vv.name} ${owned(c.id, vv.id) ? 'x' + owned(c.id, vv.id) : ''}`))),
           h('p', { class: 'muted' }, `Valor: ${fmt(this.game.market.price(c.id, v))} moedas · disponíveis: ${freeCount(key)}`),
           h('div', { class: 'row wrap' },
-            h('button', { class: 'big-btn sm', onclick: () => this.expose(key, 'desk') }, '🪧 Expor na mesa'),
-            h('button', { class: 'big-btn sm', onclick: () => this.expose(key, 'shelf') }, '🗄️ Expor na estante'),
-            h('button', { class: 'ghost' + (inDeck ? ' on' : ''), onclick: () => { this.toggleDeck(key); draw(); } }, inDeck ? '✓ No deck' : '+ Deck'),
+            h('button', { class: 'big-btn sm', onclick: () => this.expose(key, 'desk') }, icon3d('stand', 20, 'i3d inl'), 'Expor na mesa'),
+            h('button', { class: 'big-btn sm', onclick: () => this.expose(key, 'shelf') }, icon3d('shelf', 20, 'i3d inl'), 'Expor na estante'),
+            h('button', { class: 'ghost' + (inDeck ? ' on' : ''), onclick: () => { this.toggleDeck(key); draw(); } }, inDeck ? [lineIcon('check', 16), 'No deck'] : '+ Deck'),
             h('button', { class: 'ghost', onclick: () => closeD() }, 'Voltar'),
           ),
         ),
@@ -276,7 +278,7 @@ export class Album {
       this.game.setMode('placing');
       this.game.displays.place(key, where).finally(() => {
         setTimeout(() => {
-          if (where === 'shelf') toast('Exposta na estante', { sub: 'Aperte Q para olhar para trás', icon: '🗄️' });
+          if (where === 'shelf') toast('Exposta na estante', { sub: 'Aperte Q para olhar para trás', icon: 'shelf' });
           this.game.setMode('idle');
         }, 300);
       });

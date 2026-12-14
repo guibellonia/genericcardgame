@@ -37,6 +37,7 @@ import { Net } from './duel/net.js';
 import { Hud } from './ui/hud.js';
 import { Tutorial } from './ui/tutorial.js';
 import { $, hint } from './ui/dom.js';
+import { buildIcons } from './ui/icons3d.js';
 
 gsap.ticker.lagSmoothing(500, 33);
 // tweens novos no mesmo alvo/propriedade substituem os antigos: evita saltos quando animações se sobrepõem
@@ -162,6 +163,8 @@ async function boot() {
     const cards = BY_ID.get(k) ? [BY_ID.get(k)] : CATALOG.filter((c) => c.name === k);
     for (const c of cards) { c.art = path; c.style = 'ai'; }
   }
+  progress(0.3, 'desenhando ícones…');
+  buildIcons();
   progress(0.35, 'montando o quarto…');
   game.room = new Room(scene, renderer);
   await game.setTheme(state.theme, true);

@@ -13,6 +13,7 @@ import { sfx, duckMusic } from '../core/audio.js';
 import { bus } from '../core/events.js';
 import { createRays, createShockwave, hypeText, flash, letterbox, chip } from '../fx/hype.js';
 import { h, $, hint, fmt, toast } from '../ui/dom.js';
+import { icon3d } from '../ui/icons3d.js';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const LAND = new THREE.Vector3(0.02, DESK_Y, -0.52);
@@ -214,7 +215,7 @@ export class PackOpening {
     const g = this.game;
     this.phase = 'tear';
     this.tearProgress = 0;
-    hint('Arraste para rasgar ↔');
+    hint('Arraste para rasgar');
     g.interaction.defaultCursor = 'tear';
     g.interaction.defaultLabel = 'rasgar';
     g.interaction.setHover(null);
@@ -547,7 +548,7 @@ export class PackOpening {
         h('span', {}, h('b', {}, newCount), ' novas'),
         h('span', {}, h('b', {}, fmt(total)), ' em valor'),
       ),
-      h('button', { class: 'big-btn', onclick: () => this.storeAll() }, '📖 Guardar no álbum'),
+      h('button', { class: 'big-btn', onclick: () => this.storeAll() }, icon3d('book', 22, 'i3d inl'), 'Guardar no álbum'),
     );
     $('#overlay-layer').append(panel);
     gsap.fromTo(panel, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out', delay: 0.4 });
@@ -567,8 +568,8 @@ export class PackOpening {
     };
     const menu = h('div', { class: 'expose-menu', style: { left: e.clientX + 'px', top: e.clientY + 'px' } },
       h('b', {}, c.card.name),
-      h('button', { onclick: () => go('desk') }, '🪧 Expor na mesa'),
-      h('button', { onclick: () => go('shelf') }, '🗄️ Expor na estante'),
+      h('button', { onclick: () => go('desk') }, icon3d('stand', 20, 'i3d inl'), 'Expor na mesa'),
+      h('button', { onclick: () => go('shelf') }, icon3d('shelf', 20, 'i3d inl'), 'Expor na estante'),
       h('button', { class: 'ghost', onclick: close }, 'Cancelar'),
     );
     document.body.append(menu);
@@ -611,7 +612,7 @@ export class PackOpening {
     checkAchievements();
     bus.emit('pack-opened', this.results);
     g.setMode('idle');
-    if (state.stats.packs === 1) toast('Primeiro pacote!', { sub: 'Experimente expor cartas raras na mesa ✦', icon: '📦' });
+    if (state.stats.packs === 1) toast('Primeiro pacote!', { sub: 'Experimente expor cartas raras na mesa', icon: 'package' });
   }
 
   update(dt, t) {

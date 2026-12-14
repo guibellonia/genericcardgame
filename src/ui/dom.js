@@ -1,6 +1,7 @@
 // Helpers de DOM: criação de elementos, toasts, modais e contadores.
 import gsap from 'gsap';
 import { sfx } from '../core/audio.js';
+import { icon3d } from './icons3d.js';
 
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -25,9 +26,9 @@ export function h(tag, attrs = {}, ...children) {
 
 export const fmt = (n) => Math.round(n).toLocaleString('pt-BR');
 
-export function toast(text, { sub = '', color = '#ffd23d', icon = '✦', dur = 3200 } = {}) {
+export function toast(text, { sub = '', color = '#a8802c', icon = 'star', dur = 3200 } = {}) {
   const box = $('#toasts');
-  const t = h('div', { class: 'toast', style: { '--c': color } }, h('span', { class: 'toast-ico' }, icon), h('div', {}, h('b', {}, text), sub && h('small', {}, sub)));
+  const t = h('div', { class: 'toast', style: { '--c': color } }, h('span', { class: 'toast-ico' }, icon3d(icon, 30)), h('div', {}, h('b', {}, text), sub && h('small', {}, sub)));
   box.append(t);
   gsap.fromTo(t, { x: 60, opacity: 0, scale: 0.9 }, { x: 0, opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.6)' });
   gsap.to(t, { x: 40, opacity: 0, duration: 0.45, ease: 'power2.in', delay: dur / 1000, onComplete: () => t.remove() });
